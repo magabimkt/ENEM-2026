@@ -306,6 +306,30 @@ td.hm-label{font-size:13px; font-weight:700; white-space:nowrap; padding-right:1
 .diff-medio{background:var(--gold-soft); color:var(--gold-text);}
 .diff-dificil{background:var(--mat-soft); color:var(--mat-text);}
 
+/* ---------- Variantes de cor por área (Linguagens/Humanas/Natureza) ---------- */
+.topic-sky{border-top-color:var(--sky);}
+.topic-gold{border-top-color:var(--gold);}
+.topic-green{border-top-color:var(--green);}
+.topic-tag-sky{background:var(--sky-soft); color:var(--sky-text);}
+.topic-tag-gold{background:var(--gold-soft); color:var(--gold-text);}
+.topic-tag-green{background:var(--green-soft); color:var(--green-text);}
+.example-box-sky{background:var(--sky-soft); border-left-color:var(--sky);}
+.example-box-gold{background:var(--gold-soft); border-left-color:var(--gold);}
+.example-box-green{background:var(--green-soft); border-left-color:var(--green);}
+.topic-sky .quiz-option:hover:not(:disabled){border-color:var(--sky);}
+.topic-gold .quiz-option:hover:not(:disabled){border-color:var(--gold);}
+.topic-green .quiz-option:hover:not(:disabled){border-color:var(--green);}
+.flash-sky .flashcard-face.front{background:var(--sky-soft); color:var(--sky-text);}
+.flash-sky .flashcard-face.back{background:var(--sky-active); color:#fff;}
+.flash-gold .flashcard-face.front{background:var(--gold-soft); color:var(--gold-text);}
+.flash-gold .flashcard-face.back{background:var(--gold-active); color:#fff;}
+.flash-green .flashcard-face.front{background:var(--green-soft); color:var(--green-text);}
+.flash-green .flashcard-face.back{background:var(--green-active,var(--green)); color:#fff;}
+.repertorio-box{background:var(--pink-soft); border-left:3px solid var(--pink); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 16px; margin:16px 0;}
+.repertorio-box .repertorio-label{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--pink-text); margin-bottom:6px; letter-spacing:.03em; font-weight:700;}
+.matbridge-box{background:var(--mat-soft); border-left:3px solid var(--mat); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 16px; margin:16px 0;}
+.matbridge-box .matbridge-label{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--mat-text); margin-bottom:6px; letter-spacing:.03em; font-weight:700;}
+
 /* ---------- Responsive & accessibility ---------- */
 @media (max-width:860px){
   .sidebar{position:fixed; left:0; top:0; height:100vh; transform:translateX(-100%); transition:transform .2s; z-index:50; box-shadow:6px 0 22px rgba(0,0,0,0.18);}
@@ -804,28 +828,385 @@ td.hm-label{font-size:13px; font-weight:700; white-space:nowrap; padding-right:1
     <!-- ================= PLACEHOLDERS ================= -->
     <section class="view" id="view-linguagens">
       <div class="eyebrow eyebrow-sky">Linguagens, Códigos e suas Tecnologias</div>
-      <h1>Em construção</h1>
-      <div class="placeholder ph-sky section-spacer">
-        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a8 8 0 1 0-3.5 6.6L21 20l-1-3.5A8 8 0 0 0 21 12z"/></svg>
-        <p style="margin:0">Este módulo entra na próxima etapa: Português, Literatura, Língua Estrangeira, Artes e Tecnologias da Informação e Comunicação.</p>
+      <h1>Ler com atenção é a matéria</h1>
+      <p class="lede">A maioria das questões de Linguagens não testa "conteúdo de cor" — testa leitura atenta de um texto dado. Os 5 temas abaixo cobrem o que mais aparece, do mais frequente ao mais pontual.</p>
+
+      <div class="card section-spacer">
+        <div class="mindmap-wrap">
+          <svg viewBox="0 0 600 470" width="100%" style="max-width:560px; overflow:visible">
+            <line x1="300" y1="250" x2="300" y2="100" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="462" y2="198" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="400" y2="388" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="200" y2="388" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="138" y2="198" stroke="var(--line)" stroke-width="2"/>
+
+            <g class="mm-node" onclick="document.getElementById('ling-interpretacao').scrollIntoView({behavior:'smooth'})">
+              <circle cx="300" cy="78" r="52" fill="#0876AD"/>
+              <foreignObject x="256" y="55" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Interpretação textual</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('ling-variacao').scrollIntoView({behavior:'smooth'})">
+              <circle cx="462" cy="198" r="50" fill="#0876AD"/>
+              <foreignObject x="418" y="175" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Funções da linguagem</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('ling-literatura').scrollIntoView({behavior:'smooth'})">
+              <circle cx="400" cy="388" r="50" fill="#0876AD"/>
+              <foreignObject x="356" y="367" width="88" height="42" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Literatura e estilo</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('ling-multimodal').scrollIntoView({behavior:'smooth'})">
+              <circle cx="200" cy="388" r="50" fill="#0876AD"/>
+              <foreignObject x="156" y="367" width="88" height="42" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Linguagem multimodal</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('ling-figuras').scrollIntoView({behavior:'smooth'})">
+              <circle cx="138" cy="198" r="50" fill="#5E7A8C"/>
+              <foreignObject x="94" y="173" width="88" height="50" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Figuras de linguagem e coesão</div></foreignObject>
+            </g>
+
+            <circle cx="300" cy="250" r="64" fill="#073A52"/>
+            <foreignObject x="246" y="222" width="108" height="56" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-center">Linguagens ENEM</div></foreignObject>
+          </svg>
+        </div>
+      </div>
+
+      <div class="topic topic-sky" id="ling-interpretacao">
+        <div class="topic-head"><h2>1. Interpretação textual e gêneros do discurso</h2><span class="topic-tag topic-tag-sky">maior incidência</span></div>
+        <p>O ENEM sempre traz um texto-base — notícia, crônica, tirinha, poema, anúncio, artigo de opinião — e pergunta algo sobre ele: a ideia central, o efeito de uma palavra específica, a quem o texto se dirige, ou a intenção do autor. <strong>Gênero textual</strong> é o "tipo" de texto, com função social e estrutura próprias (uma notícia informa, uma crônica narra um flagrante do cotidiano, um anúncio persuade); reconhecer o gênero já elimina alternativas que não combinam com essa intenção.</p>
+        <p>A armadilha mais comum: alternativas que repetem palavras do texto mas distorcem o sentido, ou que são verdadeiras "no mundo real" mas não é exatamente o que o texto afirma. Por isso a estratégia central aqui não é decorar teoria — é treinar o hábito de ler o texto inteiro antes de olhar as alternativas.</p>
+        <div class="example-box example-box-sky">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> um anúncio de banco usa a frase "Seu futuro começa aqui" ao lado da imagem de uma família sorridente. O efeito de sentido dessa combinação é associar o banco a segurança e bem-estar familiar — é a <strong>função persuasiva</strong> típica da publicidade, não uma informação factual sobre os serviços do banco.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-sky" id="flash-interpretacao"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-interpretacao"></div>
+      </div>
+
+      <div class="topic topic-sky" id="ling-variacao">
+        <div class="topic-head"><h2>2. Funções da linguagem e variação linguística</h2><span class="topic-tag topic-tag-sky">alta incidência</span></div>
+        <p>Toda mensagem tem uma função predominante. As seis funções clássicas: <strong>referencial</strong> (informar, foco no assunto), <strong>emotiva</strong> (expressar o sentimento de quem fala), <strong>conativa</strong> (convencer quem recebe a agir — a base da publicidade), <strong>poética</strong> (foco na elaboração estética da própria linguagem), <strong>fática</strong> (manter o contato: "alô?", saudações) e <strong>metalinguística</strong> (a linguagem explicando a si mesma, como um dicionário). O ENEM raramente pede o nome técnico isolado — pede para identificar qual função predomina num texto dado.</p>
+        <p><strong>Variação linguística</strong> é a forma como a língua muda de acordo com região, classe social, idade e contexto. Não existe "errado" — existe adequado ou inadequado à situação: uma gíria é perfeita entre amigos e inadequada num requerimento formal. Tratar uma variante como inferior é <strong>preconceito linguístico</strong>, tema recorrente tanto em questões de Linguagens quanto em propostas de redação.</p>
+        <div class="example-box example-box-sky">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> uma propaganda de refrigerante grita "Refresca, ENERGIZA, é DEMAIS!" em letras coloridas e irregulares. A função que predomina é a <strong>conativa</strong>, porque o objetivo central é convencer o consumidor a agir (comprar), não simplesmente informar sobre o produto.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-sky" id="flash-variacao"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-variacao"></div>
+      </div>
+
+      <div class="topic topic-sky" id="ling-literatura">
+        <div class="topic-head"><h2>3. Literatura: movimentos e leitura de estilo</h2><span class="topic-tag topic-tag-sky">média-alta incidência</span></div>
+        <p>O ENEM quase nunca pede datas ou nomes de obras de memória — pede para reconhecer as <strong>características de um movimento</strong> a partir de um trecho inédito. Por isso vale mais treinar o "olho" para os traços de estilo do que memorizar uma linha do tempo. Referência rápida dos movimentos mais cobrados:</p>
+        <ul>
+          <li><strong>Romantismo (séc. XIX):</strong> idealização do amor, da natureza e da pátria; subjetividade exacerbada. <em>Ex.: José de Alencar, Castro Alves.</em></li>
+          <li><strong>Realismo/Naturalismo (fim do séc. XIX):</strong> crítica social objetiva, anti-idealização, foco nos defeitos humanos. <em>Ex.: Machado de Assis, Aluísio Azevedo.</em></li>
+          <li><strong>Parnasianismo (fim do séc. XIX):</strong> "arte pela arte", culto à forma perfeita e à métrica, indiferença a temas sociais. <em>Ex.: Olavo Bilac.</em></li>
+          <li><strong>Modernismo, 1ª fase (1922–1930):</strong> ruptura com a tradição, linguagem coloquial, nacionalismo crítico. <em>Ex.: Mário e Oswald de Andrade.</em></li>
+          <li><strong>Modernismo, 2ª fase (1930–1945):</strong> romance regionalista e social, poesia introspectiva. <em>Ex.: Graciliano Ramos, Carlos Drummond de Andrade.</em></li>
+          <li><strong>Modernismo, 3ª fase / Contemporâneo (1945–):</strong> diversidade de estilos, experimentação, literatura urbana e existencial. <em>Ex.: Clarice Lispector, Guimarães Rosa.</em></li>
+        </ul>
+        <div class="example-box example-box-sky">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> um trecho com frases curtas, linguagem coloquial e crítica irônica ao nacionalismo ingênuo aponta para o <strong>Modernismo de 1ª fase</strong> — não pela época citada, mas pelo estilo de escrita.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-sky" id="flash-literatura"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-literatura"></div>
+      </div>
+
+      <div class="topic topic-sky" id="ling-multimodal">
+        <div class="topic-head"><h2>4. Linguagem multimodal e novas tecnologias</h2><span class="topic-tag topic-tag-sky">média incidência</span></div>
+        <p>Um texto multimodal combina mais de uma linguagem para construir sentido: palavra + imagem (charge, meme, infográfico, tirinha), palavra + som, palavra + movimento. Para interpretar bem, é preciso "ler" a imagem com a mesma atenção que se lê a palavra — uma charge quase sempre cria humor ou crítica pela <strong>distância entre o que a imagem mostra e o que o texto diz</strong> (ironia visual).</p>
+        <p>As novas tecnologias trouxeram o <strong>hipertexto</strong> (texto não linear, com links que levam a outros textos) e gêneros digitais com regras próprias — o meme, por exemplo, combina um formato reconhecível, reapropriação de uma imagem e humor ou crítica rápida.</p>
+        <div class="example-box example-box-sky">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> uma charge mostra um político no microfone dizendo "Vamos cuidar do meio ambiente!", enquanto, ao fundo, fábricas da própria gestão dele liberam fumaça preta no céu. O humor crítico nasce do contraste entre a fala (verbal) e a imagem (não verbal) — a imagem desmente o discurso.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-sky" id="flash-multimodal"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-multimodal"></div>
+      </div>
+
+      <div class="topic topic-sky" id="ling-figuras">
+        <div class="topic-head"><h2>5. Figuras de linguagem e coesão textual</h2><span class="topic-tag topic-tag-sky">menor incidência isolada</span></div>
+        <p>Figuras de linguagem são desvios propositais do sentido literal para criar um efeito. As mais cobradas: <strong>metáfora</strong> (comparação implícita: "seu sorriso é um sol"), <strong>metonímia</strong> (parte pelo todo: "tomei um copo" = o líquido), <strong>hipérbole</strong> (exagero proposital: "chorei rios de lágrima"), <strong>ironia</strong> (dizer o oposto do que se quer dizer, geralmente como crítica), <strong>eufemismo</strong> (suavizar algo desagradável: "ele partiu" por "morreu") e <strong>personificação</strong> (dar traços humanos a algo não humano: "o vento sussurrou").</p>
+        <p><strong>Coesão textual</strong> é o que conecta as partes do texto entre si: pronomes que retomam algo já dito (referenciação), conectivos que indicam relação lógica (mas, porque, portanto) e elipses (omitir uma palavra já implícita). Essas questões pedem para identificar a que uma palavra se refere ou que relação lógica um conectivo estabelece — raramente aparecem isoladas, quase sempre dentro de uma questão maior de interpretação.</p>
+        <div class="example-box example-box-sky">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> "O professor entrou na sala. Ele parecia cansado." — o pronome "ele" retoma "o professor"; é coesão referencial, não uma figura de linguagem.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-sky" id="flash-figuras"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-figuras"></div>
       </div>
     </section>
     <section class="view" id="view-humanas">
       <div class="eyebrow eyebrow-gold">Ciências Humanas e suas Tecnologias</div>
-      <h1>Em construção</h1>
-      <div class="placeholder ph-gold section-spacer">
-        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9z"/></svg>
-        <p style="margin:0">Este módulo entra na próxima etapa: História, Geografia, Filosofia e Sociologia, com as pontes para o repertório de redação.</p>
+      <h1>Sociedade, poder e espaço — e munição pra redação</h1>
+      <p class="lede">História, Geografia, Filosofia e Sociologia se cruzam o tempo todo no ENEM. Cada tema abaixo também vem com uma dica de como usá-lo como repertório na redação — é conteúdo que serve duas vezes.</p>
+
+      <div class="card section-spacer">
+        <div class="mindmap-wrap">
+          <svg viewBox="0 0 600 470" width="100%" style="max-width:560px; overflow:visible">
+            <line x1="300" y1="250" x2="300" y2="100" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="462" y2="198" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="400" y2="388" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="200" y2="388" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="138" y2="198" stroke="var(--line)" stroke-width="2"/>
+
+            <g class="mm-node" onclick="document.getElementById('hum-cidadania').scrollIntoView({behavior:'smooth'})">
+              <circle cx="300" cy="78" r="52" fill="#9C6A04"/>
+              <foreignObject x="256" y="55" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Brasil república e cidadania</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('hum-globalizacao').scrollIntoView({behavior:'smooth'})">
+              <circle cx="462" cy="198" r="50" fill="#9C6A04"/>
+              <foreignObject x="418" y="175" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Globalização e geopolítica</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('hum-urbanizacao').scrollIntoView({behavior:'smooth'})">
+              <circle cx="400" cy="388" r="50" fill="#9C6A04"/>
+              <foreignObject x="356" y="367" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Urbanização e ambiente</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('hum-sociologia').scrollIntoView({behavior:'smooth'})">
+              <circle cx="200" cy="388" r="50" fill="#9C6A04"/>
+              <foreignObject x="156" y="367" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Trabalho, cultura e desigualdade</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('hum-filosofia').scrollIntoView({behavior:'smooth'})">
+              <circle cx="138" cy="198" r="50" fill="#8C7A5E"/>
+              <foreignObject x="94" y="175" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Filosofia: ética e conhecimento</div></foreignObject>
+            </g>
+
+            <circle cx="300" cy="250" r="64" fill="#5C3D02"/>
+            <foreignObject x="246" y="222" width="108" height="56" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-center">Humanas ENEM</div></foreignObject>
+          </svg>
+        </div>
+      </div>
+
+      <div class="topic topic-gold" id="hum-cidadania">
+        <div class="topic-head"><h2>1. Brasil república, cidadania e democracia</h2><span class="topic-tag topic-tag-gold">maior incidência</span></div>
+        <p>A <strong>redemocratização</strong> (1985) encerrou a ditadura militar (1964–1985) e levou à <strong>Constituição de 1988</strong> — chamada de "Constituição Cidadã" por ampliar direitos sociais (saúde, educação, trabalho) e consolidar o voto direto e os três poderes independentes. O ENEM gosta de testar a relação entre cidadania formal (ter direitos no papel) e cidadania efetiva (conseguir exercê-los na prática), e o papel de <strong>movimentos sociais</strong> (sindicatos, movimentos por direitos civis, ambientais, de gênero) em ampliar essa segunda.</p>
+        <p>Outro eixo recorrente: a diferença entre democracia <strong>representativa</strong> (vota-se em representantes) e <strong>participativa</strong> (mecanismos diretos, como plebiscito, referendo e orçamento participativo) — o Brasil usa principalmente a primeira, com elementos da segunda.</p>
+        <div class="example-box example-box-gold">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> uma lei garante o direito à educação básica, mas uma região sem escolas próximas impede esse direito na prática. Esse é um caso de cidadania <strong>formal</strong> sem cidadania <strong>efetiva</strong> — a lacuna entre o que a lei garante e o que o Estado entrega de fato.</p>
+        </div>
+        <div class="repertorio-box">
+          <div class="repertorio-label">Repertório para a redação</div>
+          <p style="margin-bottom:0">A distinção entre cidadania formal e efetiva é um argumento forte para quase qualquer tema social do ENEM: ajuda a explicar por que uma lei existir não resolve um problema por si só — falta estrutura, fiscalização ou acesso para que o direito saia do papel.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-gold" id="flash-cidadania"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-cidadania"></div>
+      </div>
+
+      <div class="topic topic-gold" id="hum-globalizacao">
+        <div class="topic-head"><h2>2. Globalização e geopolítica mundial</h2><span class="topic-tag topic-tag-gold">alta incidência</span></div>
+        <p><strong>Globalização</strong> é a intensificação das trocas econômicas, culturais e de informação entre países, acelerada pela tecnologia e pelo transporte. Ela não afeta todos os países (ou todas as pessoas dentro de um país) da mesma forma: gera riqueza concentrada em alguns polos e mantém ou aumenta desigualdades em outros — é por isso que o ENEM frequentemente contrasta os "ganhadores" e "perdedores" desse processo.</p>
+        <p>Depois da Guerra Fria (1947–1991, EUA x URSS, capitalismo x socialismo), o mundo deixou de ter dois polos de poder e caminhou para uma ordem mais <strong>multipolar</strong>, com diversos países e blocos econômicos (como a União Europeia e o Mercosul) disputando influência. Conflitos regionais contemporâneos costumam envolver disputas por território, recursos naturais ou influência política — o ENEM pede para reconhecer essas causas estruturais, não os detalhes do noticiário do momento.</p>
+        <div class="example-box example-box-gold">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> uma fábrica de roupas muda sua produção de um país para outro em busca de mão de obra mais barata. Isso ilustra a <strong>divisão internacional do trabalho</strong> — um efeito direto da globalização econômica.</p>
+        </div>
+        <div class="repertorio-box">
+          <div class="repertorio-label">Repertório para a redação</div>
+          <p style="margin-bottom:0">"Globalização desigual" é repertório útil para temas sobre desigualdade, tecnologia ou trabalho: mostra que um mesmo processo histórico pode gerar benefícios concentrados e custos distribuídos de forma desigual entre países ou grupos sociais.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-gold" id="flash-globalizacao"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-globalizacao"></div>
+      </div>
+
+      <div class="topic topic-gold" id="hum-urbanizacao">
+        <div class="topic-head"><h2>3. Urbanização, população e meio ambiente</h2><span class="topic-tag topic-tag-gold">alta incidência</span></div>
+        <p>O Brasil urbanizou-se de forma rápida e desigual a partir do século XX: as cidades cresceram mais rápido do que a infraestrutura conseguiu acompanhar, gerando <strong>segregação espacial</strong> (regiões centrais bem servidas de serviços, periferias carentes delas) e problemas como déficit habitacional e mobilidade urbana precária.</p>
+        <p>Em meio ambiente, o ENEM cobra a relação entre atividade humana e impactos ambientais (desmatamento, aquecimento global, escassez de água) e o conceito de <strong>desenvolvimento sustentável</strong>: crescer economicamente sem comprometer recursos para as próximas gerações. Em população, vale saber o que é <strong>transição demográfica</strong> — a passagem de altas taxas de natalidade e mortalidade para taxas baixas em ambas, que o Brasil já atravessou e que muda o formato da pirâmide etária (menos jovens, mais idosos proporcionalmente).</p>
+        <div class="example-box example-box-gold">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> uma cidade tem transporte público eficiente no centro, mas escasso nos bairros periféricos, onde mora a maior parte da população trabalhadora. Esse é um caso clássico de <strong>segregação espacial urbana</strong>.</p>
+        </div>
+        <div class="repertorio-box">
+          <div class="repertorio-label">Repertório para a redação</div>
+          <p style="margin-bottom:0">Segregação espacial é repertório direto para temas de moradia, mobilidade ou desigualdade urbana: explica como o espaço da cidade reproduz e reforça desigualdades sociais já existentes.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-gold" id="flash-urbanizacao"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-urbanizacao"></div>
+      </div>
+
+      <div class="topic topic-gold" id="hum-sociologia">
+        <div class="topic-head"><h2>4. Sociologia: trabalho, cultura e desigualdade</h2><span class="topic-tag topic-tag-gold">média incidência</span></div>
+        <p>Três pensadores fundam a Sociologia moderna e aparecem com frequência no ENEM, de forma aplicada (raramente pedem o nome de cor): <strong>Durkheim</strong> estudava como normas e instituições mantêm a coesão social; <strong>Marx</strong> analisava a sociedade a partir da luta de classes e da divisão entre quem possui os meios de produção e quem vende sua força de trabalho; <strong>Weber</strong> destacava como valores e crenças (não só fatores econômicos) moldam o comportamento social.</p>
+        <p><strong>Cultura</strong>, em Sociologia, não é só "arte" — é o conjunto de hábitos, valores e símbolos compartilhados por um grupo. <strong>Etnocentrismo</strong> é julgar outras culturas a partir dos próprios valores como se fossem o padrão universal; o oposto desejável é o <strong>relativismo cultural</strong>, que busca compreender uma cultura a partir de seus próprios termos.</p>
+        <div class="example-box example-box-gold">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> estranhar um costume alimentar de outro país e considerá-lo "errado" só porque é diferente do seu é um exemplo de <strong>etnocentrismo</strong>.</p>
+        </div>
+        <div class="repertorio-box">
+          <div class="repertorio-label">Repertório para a redação</div>
+          <p style="margin-bottom:0">Citar "etnocentrismo" ou "divisão do trabalho" com uma frase de aplicação (não o nome do autor sozinho) é repertório sociológico legítimo — mostra domínio conceitual sem precisar de citação literal de obra.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-gold" id="flash-sociologia"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-sociologia"></div>
+      </div>
+
+      <div class="topic topic-gold" id="hum-filosofia">
+        <div class="topic-head"><h2>5. Filosofia: ética, política e conhecimento</h2><span class="topic-tag topic-tag-gold">menor incidência isolada</span></div>
+        <p>Em ética, duas correntes se opõem com frequência nas questões: o <strong>consequencialismo</strong> julga uma ação pelas suas consequências (uma ação é boa se gera o melhor resultado possível), enquanto a <strong>ética deontológica</strong> (Kant) julga a ação pelo cumprimento de um dever ou princípio, independente do resultado.</p>
+        <p>Em política, o <strong>contratualismo</strong> (Hobbes, Locke, Rousseau) explica o Estado como um acordo entre indivíduos que cedem parte de sua liberdade em troca de ordem e proteção — cada autor diverge sobre o quanto se cede e por quê. Em teoria do conhecimento, vale a diferença entre <strong>empirismo</strong> (o conhecimento vem da experiência sensorial) e <strong>racionalismo</strong> (o conhecimento vem, sobretudo, da razão).</p>
+        <div class="example-box example-box-gold">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> mentir para proteger alguém de um mal maior seria aceitável para um consequencialista (o resultado importa), mas problemático para um deontologista kantiano (mentir é, em si, uma falha de dever — independente do resultado).</p>
+        </div>
+        <div class="repertorio-box">
+          <div class="repertorio-label">Repertório para a redação</div>
+          <p style="margin-bottom:0">Contrapor "consequência" e "dever/princípio" é um recurso argumentativo elegante para temas éticos polêmicos — mostra que existe mais de uma forma legítima de avaliar moralmente a mesma situação.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-gold" id="flash-filosofia"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-filosofia"></div>
       </div>
     </section>
     <section class="view" id="view-natureza">
       <div class="eyebrow eyebrow-green">Ciências da Natureza e suas Tecnologias</div>
-      <h1>Em construção</h1>
-      <div class="placeholder ph-green section-spacer">
-        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21c-4-3-7-7-7-11a7 7 0 0 1 14 0c0 4-3 8-7 11z"/><path d="M12 21V9"/></svg>
-        <p style="margin:0">Este módulo entra na próxima etapa: Biologia, Física e Química, com as pontes para Matemática.</p>
+      <h1>Biologia, Física e Química — com a Matemática por trás</h1>
+      <p class="lede">Boa parte das questões de Natureza são, no fundo, a mesma lógica de proporção e regra de três da Matemática vestida de outro assunto. Cada tema abaixo aponta essa ponte quando ela existe.</p>
+
+      <div class="card section-spacer">
+        <div class="mindmap-wrap">
+          <svg viewBox="0 0 600 470" width="100%" style="max-width:560px; overflow:visible">
+            <line x1="300" y1="250" x2="300" y2="100" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="462" y2="198" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="400" y2="388" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="200" y2="388" stroke="var(--line)" stroke-width="2"/>
+            <line x1="300" y1="250" x2="138" y2="198" stroke="var(--line)" stroke-width="2"/>
+
+            <g class="mm-node" onclick="document.getElementById('nat-ecologia').scrollIntoView({behavior:'smooth'})">
+              <circle cx="300" cy="78" r="52" fill="#0F5C2C"/>
+              <foreignObject x="256" y="55" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Ecologia e sustentabilidade</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('nat-genetica').scrollIntoView({behavior:'smooth'})">
+              <circle cx="462" cy="198" r="50" fill="#0F5C2C"/>
+              <foreignObject x="418" y="175" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Genética e evolução</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('nat-fisica').scrollIntoView({behavior:'smooth'})">
+              <circle cx="400" cy="388" r="50" fill="#0F5C2C"/>
+              <foreignObject x="356" y="367" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Energia e eletricidade</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('nat-quimica').scrollIntoView({behavior:'smooth'})">
+              <circle cx="200" cy="388" r="50" fill="#0F5C2C"/>
+              <foreignObject x="156" y="367" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Reações e soluções</div></foreignObject>
+            </g>
+            <g class="mm-node" onclick="document.getElementById('nat-corpo').scrollIntoView({behavior:'smooth'})">
+              <circle cx="138" cy="198" r="50" fill="#6B8270"/>
+              <foreignObject x="94" y="175" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Corpo humano e fisiologia</div></foreignObject>
+            </g>
+
+            <circle cx="300" cy="250" r="64" fill="#0A3D1D"/>
+            <foreignObject x="246" y="222" width="108" height="56" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-center">Natureza ENEM</div></foreignObject>
+          </svg>
+        </div>
+      </div>
+
+      <div class="topic topic-green" id="nat-ecologia">
+        <div class="topic-head"><h2>1. Ecologia e sustentabilidade</h2><span class="topic-tag topic-tag-green">maior incidência</span></div>
+        <p>Uma cadeia alimentar liga produtores (plantas, que captam energia do sol) a consumidores (que comem produtores ou outros consumidores) e decompositores (que devolvem matéria ao solo). A cada nível trófico, cerca de <strong>90% da energia se perde</strong> como calor — só 10% passa para o próximo nível. É por isso que cadeias alimentares raramente têm mais de 4 ou 5 níveis: não sobra energia suficiente para sustentar um nível extra.</p>
+        <p>O <strong>efeito estufa</strong> é natural e necessário (gases como CO₂ retêm calor e mantêm a Terra habitável); o problema é o <strong>aumento</strong> desses gases por atividade humana, que intensifica o efeito e gera as mudanças climáticas que o ENEM cobra com frequência, geralmente cruzando com gráficos de emissão ou desmatamento.</p>
+        <div class="example-box example-box-green">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> se uma planta capta 1000 kcal de energia solar, o herbívoro que a come aproveita só cerca de 100 kcal (10%), e o carnívoro que come esse herbívoro aproveita apenas cerca de 10 kcal. Por isso há sempre muito mais produtores do que predadores no topo da cadeia.</p>
+        </div>
+        <div class="matbridge-box">
+          <div class="matbridge-label">Conexão com Matemática</div>
+          <p style="margin-bottom:0">Perda de energia entre níveis tróficos é só uma porcentagem aplicada em sequência (10% do anterior) — exatamente a lógica de "aumento/redução percentual" que você já viu em Proporção e porcentagem.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-green" id="flash-ecologia"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-ecologia"></div>
+      </div>
+
+      <div class="topic topic-green" id="nat-genetica">
+        <div class="topic-head"><h2>2. Genética e evolução</h2><span class="topic-tag topic-tag-green">alta incidência</span></div>
+        <p>Genes existem em pares de <strong>alelos</strong> (versões de um gene), um de cada pai. Um alelo <strong>dominante</strong> (letra maiúscula) se expressa mesmo com apenas uma cópia; um <strong>recessivo</strong> (letra minúscula) só se expressa quando está em par (duas cópias). Cruzar dois indivíduos híbridos (Aa x Aa) gera, em média, a proporção clássica de <strong>3:1</strong> entre a característica dominante e a recessiva na geração seguinte — a primeira lei de Mendel.</p>
+        <p>Em evolução, a <strong>seleção natural</strong> de Darwin explica que indivíduos com características mais vantajosas para um ambiente tendem a sobreviver e se reproduzir mais, passando essas características adiante. A <strong>mutação</strong> é a fonte de variabilidade genética sobre a qual a seleção natural atua — sem variação, não há o que selecionar.</p>
+        <div class="example-box example-box-green">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> cruzando dois pés de planta heterozigotos para flor roxa (Aa x Aa), espera-se, em 4 descendentes, que cerca de 3 tenham flor roxa (dominante) e 1 tenha flor branca (recessiva) — a proporção 3:1.</p>
+        </div>
+        <div class="matbridge-box">
+          <div class="matbridge-label">Conexão com Matemática</div>
+          <p style="margin-bottom:0">A proporção 3:1 de Mendel é literalmente uma razão — o mesmo conceito de "razão e proporção" do início do módulo de Matemática, só aplicado a cruzamentos genéticos.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-green" id="flash-genetica"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-genetica"></div>
+      </div>
+
+      <div class="topic topic-green" id="nat-fisica">
+        <div class="topic-head"><h2>3. Energia, eletricidade e mecânica</h2><span class="topic-tag topic-tag-green">alta incidência</span></div>
+        <p>A <strong>lei da conservação de energia</strong> diz que energia não se cria nem se destrói — apenas se transforma (energia elétrica em luz e calor numa lâmpada, por exemplo). Em eletricidade, a <strong>Lei de Ohm</strong> relaciona tensão (V), corrente (I) e resistência (R): <strong>V = R × I</strong>. Aumentar a resistência, mantendo a tensão fixa, reduz a corrente — e vice-versa.</p>
+        <p>Em mecânica básica, velocidade é a razão entre distância percorrida e tempo gasto (v = d/t), e aceleração é a razão entre a variação de velocidade e o tempo gasto nessa variação. São fórmulas que pedem o mesmo cuidado de unidades que qualquer questão de proporção em Matemática.</p>
+        <div class="example-box example-box-green">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> em um circuito com resistência de 10 ohms e corrente de 2 amperes, a tensão é V = R × I = 10 × 2 = 20 volts.</p>
+        </div>
+        <div class="matbridge-box">
+          <div class="matbridge-label">Conexão com Matemática</div>
+          <p style="margin-bottom:0">V = R × I é uma relação de proporcionalidade direta — a mesma estrutura de "y = k × x" que aparece no módulo de Funções. Descobrir uma variável a partir das outras duas é regra de três simples.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-green" id="flash-fisica"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-fisica"></div>
+      </div>
+
+      <div class="topic topic-green" id="nat-quimica">
+        <div class="topic-head"><h2>4. Reações químicas e soluções</h2><span class="topic-tag topic-tag-green">média-alta incidência</span></div>
+        <p>Numa reação química, reagentes se transformam em produtos, mas a <strong>massa total se conserva</strong> (Lei de Lavoisier: a massa dos reagentes é igual à massa dos produtos). Uma equação química balanceada mostra a <strong>proporção exata</strong> entre as quantidades de cada substância envolvida — é a base da estequiometria.</p>
+        <p>Uma <strong>solução</strong> é a mistura entre um soluto (o que se dissolve) e um solvente (o que dissolve); sua concentração indica a quantidade de soluto presente em uma quantidade fixa de solução (por exemplo, em gramas por litro). Questões de concentração no ENEM costumam pedir para calcular quanto soluto existe, dada a concentração e o volume — outra regra de três disfarçada.</p>
+        <div class="example-box example-box-green">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> se uma solução tem concentração de 10 g/L e o frasco tem 2 L, a quantidade de soluto é 10 × 2 = 20 g — basta multiplicar a concentração pelo volume.</p>
+        </div>
+        <div class="matbridge-box">
+          <div class="matbridge-label">Conexão com Matemática</div>
+          <p style="margin-bottom:0">Estequiometria é regra de três com nomes de substâncias no lugar de "x" e "y": a proporção dos coeficientes da equação balanceada funciona exatamente como a proporção de uma receita de bolo.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-green" id="flash-quimica"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-quimica"></div>
+      </div>
+
+      <div class="topic topic-green" id="nat-corpo">
+        <div class="topic-head"><h2>5. Corpo humano e fisiologia</h2><span class="topic-tag topic-tag-green">média incidência</span></div>
+        <p>O corpo humano se mantém em equilíbrio através da <strong>homeostase</strong> — mecanismos automáticos que regulam temperatura, pH e outras condições internas dentro de uma faixa estável. O sistema circulatório transporta oxigênio e nutrientes; o sistema digestório quebra alimentos em moléculas absorvíveis; o sistema nervoso coordena respostas rápidas a estímulos.</p>
+        <p><strong>Vacinas</strong> funcionam apresentando ao sistema imunológico uma versão inofensiva ou inativada de um agente infeccioso, treinando o corpo a reconhecê-lo e produzir defesa rápida em uma exposição real futura — tema recorrente em questões de saúde pública.</p>
+        <div class="example-box example-box-green">
+          <p style="margin-bottom:0"><strong>Exemplo:</strong> depois de tomar uma vacina, o corpo produz anticorpos específicos contra aquele agente; numa exposição real posterior, a resposta imune é muito mais rápida do que seria sem a vacinação prévia.</p>
+        </div>
+        <div class="matbridge-box">
+          <div class="matbridge-label">Conexão com Matemática</div>
+          <p style="margin-bottom:0">O índice de massa corporal (IMC = peso ÷ altura²) é a mesma lógica de razão entre duas grandezas que aparece em qualquer questão de proporção.</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid flash-green" id="flash-corpo"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-corpo"></div>
       </div>
     </section>
+
 
   </main>
 </div>
@@ -1294,6 +1675,258 @@ function renderHeatmap(){
 
 renderRealBank();
 renderHeatmap();
+
+/* ---------------- Linguagens ---------------- */
+var FLASH_INTERPRETACAO = [
+  {f:"Gênero textual", b:"Categoria de texto com função social e estrutura própria — notícia, crônica, e-mail, poema. Reconhecer o gênero ajuda a prever a intenção do autor."},
+  {f:"Intenção comunicativa", b:"O que o autor quer provocar no leitor: informar, persuadir, emocionar, divertir ou criticar."},
+  {f:"Inferência", b:"Conclusão que o leitor tira a partir de pistas do texto, mesmo sem estar escrita explicitamente."},
+  {f:"Texto-base", b:"O texto apresentado na questão, que sustenta tudo o que é perguntado — sempre releia antes de responder."},
+  {f:"Armadilha clássica", b:"Alternativa que repete palavras do texto mas distorce o sentido original."}
+];
+var QUIZ_INTERPRETACAO = [
+  {q:"Uma manchete de jornal diz: \"Prefeitura anuncia construção de 5 novas escolas para 2027\". O gênero textual desse trecho é", options:["notícia.","crônica.","poema.","biografia."], correct:0, explain:"Informa um fato recente e relevante, de forma direta — função típica da notícia."},
+  {q:"Em uma crônica, o narrador descreve um engarrafamento cotidiano com humor, comentando pequenos detalhes do trânsito. O foco principal desse gênero é", options:["narrar um flagrante do cotidiano com um olhar pessoal.","apresentar dados estatísticos sobre trânsito.","convencer o leitor a usar transporte público.","explicar regras de trânsito."], correct:0, explain:"A crônica observa o cotidiano com olhar subjetivo e leve, sem compromisso informativo ou persuasivo direto."},
+  {q:"Um texto afirma: \"Depois de três tentativas, ela finalmente abriu a porta.\" É possível inferir que", options:["a porta provavelmente estava difícil de abrir.","ela nunca conseguiu abrir a porta.","a porta estava aberta desde o início.","ela não tentou abrir a porta."], correct:0, explain:"A repetição de tentativas sugere dificuldade — uma inferência razoável a partir das pistas do texto, mesmo sem isso estar dito explicitamente."},
+  {q:"Em um anúncio, lê-se: \"Experimente o sabor que conquistou o Brasil.\" Essa frase tem como intenção principal", options:["persuadir o leitor a consumir o produto.","informar dados nutricionais.","narrar a história da empresa.","explicar o processo de fabricação."], correct:0, explain:"É linguagem publicitária: o objetivo central é convencer, não informar ou narrar."}
+];
+
+var FLASH_VARIACAO = [
+  {f:"Função referencial", b:"Foco no assunto, na informação objetiva. Predomina em notícias e textos científicos."},
+  {f:"Função emotiva", b:"Foco em quem fala, expressando sentimentos e opiniões pessoais."},
+  {f:"Função conativa", b:"Foco em quem recebe a mensagem, buscando convencê-lo a agir. Base da publicidade."},
+  {f:"Função poética", b:"Foco na elaboração estética da própria linguagem — comum em poemas e propagandas criativas."},
+  {f:"Variação linguística", b:"Mudança da língua conforme região, classe social, idade e contexto — não é erro, é adequação."},
+  {f:"Preconceito linguístico", b:"Tratar uma variante da língua como inferior, em vez de apenas inadequada a um contexto específico."}
+];
+var QUIZ_VARIACAO = [
+  {q:"Um manual de instruções descreve, de forma objetiva, como montar um móvel. A função da linguagem predominante é a", options:["referencial.","emotiva.","poética.","fática."], correct:0, explain:"Foco no assunto e na informação objetiva — função referencial."},
+  {q:"Em um poema, o autor escolhe palavras pela sonoridade e pelo ritmo, mais do que pela informação que transmitem. Predomina a função", options:["conativa.","poética.","metalinguística.","referencial."], correct:1, explain:"Foco na elaboração estética da própria linguagem é a função poética."},
+  {q:"Numa carta, alguém escreve: \"Estou tão feliz com essa notícia, nem consigo descrever!\" A função da linguagem que predomina é a", options:["emotiva.","fática.","metalinguística.","referencial."], correct:0, explain:"Foco no sentimento de quem escreve é a função emotiva."},
+  {q:"Um morador do interior usa uma expressão regional numa conversa informal com a família. Do ponto de vista linguístico, essa fala é", options:["adequada ao contexto, ainda que diferente da norma padrão.","sempre incorreta, pois desvia da norma padrão.","um erro de português que deve ser corrigido.","aceitável apenas em textos escritos."], correct:0, explain:"Variação linguística não é erro — é adequação a um contexto. Tratar a variante como inferior é preconceito linguístico."}
+];
+
+var FLASH_LITERATURA = [
+  {f:"Romantismo", b:"Idealização do amor, da natureza e da pátria; subjetividade exacerbada. Ex.: José de Alencar, Castro Alves."},
+  {f:"Realismo", b:"Crítica social objetiva e anti-idealização, foco nos defeitos humanos. Ex.: Machado de Assis."},
+  {f:"Parnasianismo", b:"\"Arte pela arte\": culto à forma e à métrica perfeita, indiferença a temas sociais. Ex.: Olavo Bilac."},
+  {f:"Modernismo (1ª fase)", b:"Ruptura com a tradição, linguagem coloquial, nacionalismo crítico. Ex.: Mário e Oswald de Andrade."},
+  {f:"Modernismo (2ª fase)", b:"Romance regionalista e social, poesia introspectiva. Ex.: Graciliano Ramos, Drummond."},
+  {f:"Contemporâneo", b:"Diversidade de estilos, experimentação, literatura urbana e existencial. Ex.: Clarice Lispector, Guimarães Rosa."}
+];
+var QUIZ_LITERATURA = [
+  {q:"Um trecho descreve um amor impossível, idealiza a amada como um ser quase angelical e exalta a natureza local como reflexo dos sentimentos do narrador. Esse estilo é característico do", options:["Romantismo.","Parnasianismo.","Realismo.","Modernismo de 1ª fase."], correct:0, explain:"Idealização do amor e da natureza, subjetividade exacerbada — marcas centrais do Romantismo."},
+  {q:"Um narrador descreve, com distanciamento crítico, a hipocrisia da elite de uma pequena cidade, sem idealizar nenhum personagem. Esse estilo é característico do", options:["Realismo.","Romantismo.","Simbolismo.","Arcadismo."], correct:0, explain:"Crítica social objetiva e anti-idealização são marcas do Realismo."},
+  {q:"Um poema descreve uma estátua de mármore com extremo cuidado pela métrica e pela perfeição da forma, sem qualquer crítica social. Esse estilo é característico do", options:["Parnasianismo.","Modernismo de 2ª fase.","Pré-Modernismo.","Romantismo."], correct:0, explain:"Culto à forma perfeita e indiferença a temas sociais — \"arte pela arte\" — é Parnasianismo."},
+  {q:"Um trecho narra o cotidiano de uma família no sertão nordestino durante a seca, com linguagem direta e denúncia social. Esse estilo é característico do", options:["Modernismo de 2ª fase.","Parnasianismo.","Romantismo.","Simbolismo."], correct:0, explain:"Romance regionalista com denúncia social é marca da 2ª fase do Modernismo (ex.: Graciliano Ramos)."}
+];
+
+var FLASH_MULTIMODAL = [
+  {f:"Texto multimodal", b:"Combina mais de uma linguagem para construir sentido: palavra + imagem, palavra + som, palavra + movimento."},
+  {f:"Ironia visual", b:"Humor ou crítica criados pela distância entre o que a imagem mostra e o que o texto diz."},
+  {f:"Hipertexto", b:"Texto não linear, com links que levam a outros textos — típico do ambiente digital."},
+  {f:"Meme", b:"Gênero digital: formato reconhecível + reapropriação de uma imagem + humor ou crítica rápida."},
+  {f:"Linguagem verbal / não verbal", b:"Verbal usa palavras; não verbal usa imagem, som ou gesto. O multimodal combina as duas."}
+];
+var QUIZ_MULTIMODAL = [
+  {q:"Uma tirinha mostra um personagem dizendo \"Hoje vai ser um dia produtivo!\" no primeiro quadro, e dormindo no sofá no último quadro. O efeito de humor vem", options:["do contraste entre a fala inicial e a imagem final.","da repetição da mesma frase em todos os quadros.","de uma explicação direta do narrador.","da ausência de imagens na tirinha."], correct:0, explain:"O humor nasce da distância entre o que é dito (verbal) e o que a imagem mostra depois — ironia visual."},
+  {q:"Um infográfico usa um mapa colorido para mostrar índices de desmatamento por região, junto de um pequeno texto explicativo. Esse é um exemplo de texto", options:["multimodal, pois combina linguagem verbal e visual.","puramente verbal, pois só o texto importa.","puramente visual, pois a cor é só decoração.","oral, pois depende de áudio."], correct:0, explain:"Combina palavra e imagem (mapa/cores) para construir sentido — multimodalidade."},
+  {q:"Um meme reaproveita uma imagem famosa de um filme, trocando a legenda para comentar uma situação atual do cotidiano. Essa reapropriação com humor ou crítica rápida é típica do gênero", options:["meme.","notícia.","biografia.","manual técnico."], correct:0, explain:"Formato reconhecível + reapropriação + humor/crítica rápida é a definição do meme como gênero digital."},
+  {q:"Ao navegar em uma matéria online, o leitor clica em um link no meio do texto e é levado a outra reportagem relacionada. Essa estrutura não linear é chamada de", options:["hipertexto.","metalinguagem.","eufemismo.","antítese."], correct:0, explain:"Texto com links que levam a outros textos, sem uma ordem única de leitura, é hipertexto."}
+];
+
+var FLASH_FIGURAS = [
+  {f:"Metáfora", b:"Comparação implícita, sem conectivo: \"seu sorriso é um sol\"."},
+  {f:"Metonímia", b:"Usa uma parte ou algo associado no lugar do todo: \"tomei um copo\" (= o líquido)."},
+  {f:"Hipérbole", b:"Exagero proposital para causar efeito: \"chorei rios de lágrima\"."},
+  {f:"Ironia", b:"Dizer o oposto do que se quer afirmar, geralmente como crítica."},
+  {f:"Eufemismo", b:"Suaviza algo desagradável: \"ele partiu\" em vez de \"ele morreu\"."},
+  {f:"Coesão referencial", b:"Uso de pronomes ou expressões que retomam algo já dito no texto."}
+];
+var QUIZ_FIGURAS = [
+  {q:"\"Seus olhos são duas estrelas.\" Essa frase é um exemplo de", options:["metáfora.","metonímia.","eufemismo.","ironia."], correct:0, explain:"Comparação implícita, sem conectivo — metáfora."},
+  {q:"\"Ele suou a camisa para terminar o projeto.\" A expressão \"suou a camisa\" é um exemplo de", options:["hipérbole.","eufemismo.","antítese.","metonímia."], correct:0, explain:"Exagero proposital para enfatizar o esforço — hipérbole."},
+  {q:"Diante de uma sala completamente desorganizada, alguém comenta: \"Que ordem impecável!\" Essa fala é um exemplo de", options:["ironia.","eufemismo.","personificação.","metáfora."], correct:0, explain:"Dizer o oposto do que se observa, como crítica — ironia."},
+  {q:"\"A empresa decidiu reestruturar o quadro de funcionários.\" Para evitar dizer diretamente \"demitir\", o texto usa um", options:["eufemismo.","hipérbole.","ironia.","metonímia."], correct:0, explain:"Suaviza uma informação desagradável — eufemismo."}
+];
+
+renderFlashcards("flash-interpretacao", FLASH_INTERPRETACAO);
+renderQuiz("quiz-interpretacao", QUIZ_INTERPRETACAO);
+renderFlashcards("flash-variacao", FLASH_VARIACAO);
+renderQuiz("quiz-variacao", QUIZ_VARIACAO);
+renderFlashcards("flash-literatura", FLASH_LITERATURA);
+renderQuiz("quiz-literatura", QUIZ_LITERATURA);
+renderFlashcards("flash-multimodal", FLASH_MULTIMODAL);
+renderQuiz("quiz-multimodal", QUIZ_MULTIMODAL);
+renderFlashcards("flash-figuras", FLASH_FIGURAS);
+renderQuiz("quiz-figuras", QUIZ_FIGURAS);
+
+/* ---------------- Ciências Humanas ---------------- */
+var FLASH_CIDADANIA = [
+  {f:"Redemocratização", b:"Processo de transição da ditadura militar (1964–1985) de volta ao regime democrático, culminando na Constituição de 1988."},
+  {f:"Constituição de 1988", b:"Conhecida como \"Constituição Cidadã\" — ampliou direitos sociais e consolidou o voto direto e a separação dos três poderes."},
+  {f:"Cidadania formal x efetiva", b:"Formal é o direito garantido por lei; efetiva é conseguir exercer esse direito na prática."},
+  {f:"Democracia representativa", b:"O cidadão vota em representantes que decidem por ele — modelo predominante no Brasil."},
+  {f:"Democracia participativa", b:"Mecanismos de decisão direta, como plebiscito, referendo e orçamento participativo."}
+];
+var QUIZ_CIDADANIA = [
+  {q:"A Constituição de 1988 é chamada de \"Constituição Cidadã\" principalmente porque", options:["ampliou direitos sociais e consolidou o voto direto.","aboliu todos os impostos federais.","criou o regime militar no Brasil.","extinguiu os três poderes."], correct:0, explain:"Ela ampliou direitos sociais (saúde, educação, trabalho) e consolidou o voto direto e a separação dos poderes."},
+  {q:"Uma lei garante atendimento médico gratuito, mas o posto de saúde mais próximo de uma comunidade fica a 40 km de distância. Esse é um exemplo de", options:["cidadania formal sem cidadania efetiva.","democracia participativa.","etnocentrismo.","multipolaridade."], correct:0, explain:"O direito existe na lei (formal), mas não pode ser exercido na prática — a lacuna entre as duas é o ponto central."},
+  {q:"Um plebiscito em que a população vota diretamente sobre uma decisão específica é um mecanismo de democracia", options:["participativa.","representativa.","apenas formal.","etnocêntrica."], correct:0, explain:"Mecanismos de decisão direta, como plebiscito e referendo, são formas de democracia participativa."},
+  {q:"Sindicatos e movimentos por direitos civis tiveram papel histórico importante porque", options:["ampliaram a cidadania efetiva ao pressionar por direitos na prática.","extinguiram a Constituição de 1988.","substituíram o voto direto.","encerraram a globalização."], correct:0, explain:"Movimentos sociais pressionam para que direitos formais se tornem efetivos."}
+];
+
+var FLASH_GLOBALIZACAO = [
+  {f:"Globalização", b:"Intensificação das trocas econômicas, culturais e de informação entre países, acelerada pela tecnologia e pelo transporte."},
+  {f:"Multipolaridade", b:"Ordem mundial com vários centros de poder e influência, em vez de apenas um ou dois polos dominantes."},
+  {f:"Guerra Fria", b:"Disputa de influência entre EUA (capitalismo) e URSS (socialismo) entre 1947 e 1991, sem confronto militar direto entre as duas potências."},
+  {f:"Divisão internacional do trabalho", b:"Distribuição desigual das etapas de produção entre países, geralmente concentrando tecnologia em uns e mão de obra barata em outros."},
+  {f:"Bloco econômico", b:"Grupo de países que se une por acordos comerciais e políticos, como a União Europeia ou o Mercosul."}
+];
+var QUIZ_GLOBALIZACAO = [
+  {q:"A globalização é descrita como um processo desigual porque", options:["concentra benefícios em alguns países e grupos, enquanto outros arcam com mais custos.","afeta igualmente todos os países do mundo.","só existe em países socialistas.","acabou completamente após a Guerra Fria."], correct:0, explain:"Globalização gera riqueza concentrada em certos polos e mantém ou amplia desigualdades em outros."},
+  {q:"Durante a Guerra Fria, o mundo estava organizado principalmente em torno de", options:["dois polos de poder: EUA e URSS.","quatro blocos econômicos iguais.","apenas organizações não governamentais.","nenhum centro de poder definido."], correct:0, explain:"A Guerra Fria foi uma disputa de influência entre dois polos: EUA (capitalismo) e URSS (socialismo)."},
+  {q:"Uma empresa transfere parte de sua produção para um país com mão de obra mais barata. Isso ilustra a", options:["divisão internacional do trabalho.","democracia participativa.","ética deontológica.","transição demográfica."], correct:0, explain:"Distribuir etapas de produção entre países buscando reduzir custos é a divisão internacional do trabalho."},
+  {q:"O Mercosul é um exemplo de", options:["bloco econômico regional.","movimento social.","corrente filosófica.","conceito sociológico de cultura."], correct:0, explain:"É um grupo de países unidos por acordos comerciais e políticos — um bloco econômico."}
+];
+
+var FLASH_URBANIZACAO = [
+  {f:"Segregação espacial", b:"Distribuição desigual de serviços e infraestrutura dentro de uma cidade, concentrando qualidade em algumas áreas e carência em outras."},
+  {f:"Déficit habitacional", b:"Diferença entre o número de moradias necessárias e o número de moradias adequadas disponíveis."},
+  {f:"Desenvolvimento sustentável", b:"Crescimento econômico que busca não comprometer os recursos naturais das próximas gerações."},
+  {f:"Transição demográfica", b:"Passagem de altas taxas de natalidade e mortalidade para taxas baixas em ambas, mudando o formato da pirâmide etária."},
+  {f:"Urbanização desigual", b:"Crescimento das cidades mais rápido do que a capacidade de oferecer infraestrutura e serviços para toda a população."}
+];
+var QUIZ_URBANIZACAO = [
+  {q:"Bairros centrais com transporte público eficiente e bairros periféricos sem essa mesma qualidade de serviço, dentro da mesma cidade, ilustram", options:["segregação espacial.","transição demográfica.","multipolaridade.","relativismo cultural."], correct:0, explain:"Distribuição desigual de infraestrutura dentro do espaço urbano é segregação espacial."},
+  {q:"Um país que reduz suas taxas de natalidade e mortalidade ao longo de décadas, passando a ter uma população proporcionalmente mais idosa, está passando por", options:["transição demográfica.","segregação espacial.","etnocentrismo.","contratualismo."], correct:0, explain:"A passagem de taxas altas para taxas baixas de natalidade e mortalidade é a transição demográfica."},
+  {q:"Explorar recursos naturais de forma a garantir que as próximas gerações também possam usá-los é o princípio do(a)", options:["desenvolvimento sustentável.","consequencialismo.","multipolaridade.","relativismo cultural."], correct:0, explain:"Crescer sem comprometer recursos para o futuro é a definição de desenvolvimento sustentável."},
+  {q:"O crescimento acelerado das cidades brasileiras no século XX, sem que a infraestrutura acompanhasse esse ritmo, é chamado de", options:["urbanização desigual.","transição demográfica.","democracia participativa.","empirismo."], correct:0, explain:"Quando as cidades crescem mais rápido do que a oferta de serviços e infraestrutura, é urbanização desigual."}
+];
+
+var FLASH_SOCIOLOGIA = [
+  {f:"Durkheim", b:"Estudava como normas e instituições sociais mantêm a coesão e a ordem da sociedade."},
+  {f:"Marx", b:"Analisava a sociedade a partir da luta de classes — quem possui os meios de produção e quem vende sua força de trabalho."},
+  {f:"Weber", b:"Destacava como valores e crenças, além de fatores econômicos, moldam o comportamento social."},
+  {f:"Etnocentrismo", b:"Julgar outras culturas a partir dos próprios valores, como se fossem o padrão universal."},
+  {f:"Relativismo cultural", b:"Buscar compreender uma cultura a partir de seus próprios termos, sem usar outra cultura como padrão de julgamento."},
+  {f:"Cultura (em Sociologia)", b:"Conjunto de hábitos, valores e símbolos compartilhados por um grupo — não se limita a \"arte\"."}
+];
+var QUIZ_SOCIOLOGIA = [
+  {q:"Um pesquisador que explica desigualdades sociais a partir da divisão entre quem possui os meios de produção e quem vende sua força de trabalho está aplicando uma análise de inspiração", options:["marxista.","durkheimiana.","weberiana.","kantiana."], correct:0, explain:"A luta de classes entre proprietários dos meios de produção e trabalhadores é central na análise de Marx."},
+  {q:"Considerar que o próprio costume alimentar é o único \"normal\" e estranhar o de outro povo como \"errado\" é um exemplo de", options:["etnocentrismo.","relativismo cultural.","contratualismo.","empirismo."], correct:0, explain:"Julgar outra cultura a partir dos próprios valores como padrão universal é etnocentrismo."},
+  {q:"Um estudo que busca entender os costumes de um povo a partir da lógica interna dessa própria cultura, sem comparar com outra como referência, aplica o princípio do", options:["relativismo cultural.","etnocentrismo.","consequencialismo.","empirismo."], correct:0, explain:"Compreender uma cultura por seus próprios termos é relativismo cultural — o oposto do etnocentrismo."},
+  {q:"Para Durkheim, normas e instituições sociais (como leis e escolas) servem principalmente para", options:["manter a coesão e a ordem social.","eliminar toda forma de governo.","substituir a divisão de classes.","explicar a origem do universo."], correct:0, explain:"Durkheim estudava como normas e instituições mantêm a sociedade coesa e funcional."}
+];
+
+var FLASH_FILOSOFIA = [
+  {f:"Consequencialismo", b:"Corrente ética que julga uma ação pelas suas consequências — é boa se gera o melhor resultado possível."},
+  {f:"Ética deontológica", b:"Corrente de Kant que julga a ação pelo cumprimento de um dever ou princípio, independente do resultado."},
+  {f:"Contratualismo", b:"Explica o Estado como um acordo entre indivíduos que cedem parte da liberdade em troca de ordem e proteção (Hobbes, Locke, Rousseau)."},
+  {f:"Empirismo", b:"Corrente que defende que o conhecimento vem, principalmente, da experiência sensorial."},
+  {f:"Racionalismo", b:"Corrente que defende que o conhecimento vem, sobretudo, da razão."}
+];
+var QUIZ_FILOSOFIA = [
+  {q:"Um filósofo que avalia se mentir é aceitável observando apenas o resultado da mentira (se evita um mal maior) segue uma lógica", options:["consequencialista.","deontológica.","empirista.","contratualista."], correct:0, explain:"Julgar a ação pelo resultado que ela produz é a marca do consequencialismo."},
+  {q:"Para a ética deontológica de Kant, mentir é considerado problemático", options:["mesmo que o resultado seja bom, porque viola um dever moral.","apenas quando o resultado é ruim.","somente em contextos religiosos.","apenas se alguém for prejudicado financeiramente."], correct:0, explain:"A deontologia julga a ação pelo cumprimento do dever, independente das consequências."},
+  {q:"A ideia de que o Estado nasce de um acordo no qual indivíduos cedem parte de sua liberdade em troca de ordem e proteção é central no(a)", options:["contratualismo.","empirismo.","relativismo cultural.","consequencialismo."], correct:0, explain:"Hobbes, Locke e Rousseau, cada um à sua maneira, explicam o Estado como um contrato social."},
+  {q:"Um filósofo que defende que todo conhecimento confiável vem da observação e da experiência sensorial é classificado como", options:["empirista.","racionalista.","deontológico.","contratualista."], correct:0, explain:"Empirismo defende que o conhecimento vem, principalmente, da experiência sensorial."}
+];
+
+renderFlashcards("flash-cidadania", FLASH_CIDADANIA);
+renderQuiz("quiz-cidadania", QUIZ_CIDADANIA);
+renderFlashcards("flash-globalizacao", FLASH_GLOBALIZACAO);
+renderQuiz("quiz-globalizacao", QUIZ_GLOBALIZACAO);
+renderFlashcards("flash-urbanizacao", FLASH_URBANIZACAO);
+renderQuiz("quiz-urbanizacao", QUIZ_URBANIZACAO);
+renderFlashcards("flash-sociologia", FLASH_SOCIOLOGIA);
+renderQuiz("quiz-sociologia", QUIZ_SOCIOLOGIA);
+renderFlashcards("flash-filosofia", FLASH_FILOSOFIA);
+renderQuiz("quiz-filosofia", QUIZ_FILOSOFIA);
+
+/* ---------------- Ciências da Natureza ---------------- */
+var FLASH_ECOLOGIA = [
+  {f:"Cadeia alimentar", b:"Sequência de transferência de energia entre produtores, consumidores e decompositores."},
+  {f:"Nível trófico", b:"Cada posição na cadeia alimentar. Cerca de 90% da energia se perde entre um nível e o próximo."},
+  {f:"Produtor", b:"Organismo que capta energia diretamente do sol (ou de reações químicas), como as plantas."},
+  {f:"Decompositor", b:"Organismo que devolve matéria orgânica ao ambiente, decompondo restos de outros seres vivos."},
+  {f:"Efeito estufa", b:"Retenção de calor pela atmosfera devido a gases como CO₂ — natural e necessário, mas intensificado pela atividade humana."}
+];
+var QUIZ_ECOLOGIA = [
+  {q:"Em uma cadeia alimentar, a quantidade de energia disponível para o próximo nível trófico é, em média,", options:["cerca de 10% da energia do nível anterior.","exatamente igual à do nível anterior.","cerca de 90% da energia do nível anterior.","sempre o dobro do nível anterior."], correct:0, explain:"Cerca de 90% da energia se perde como calor entre um nível trófico e o próximo — só 10% é transferido."},
+  {q:"Organismos que captam energia diretamente do sol, como as plantas, são chamados de", options:["produtores.","decompositores.","consumidores secundários.","consumidores terciários."], correct:0, explain:"Produtores captam energia solar diretamente, na base da cadeia alimentar."},
+  {q:"O efeito estufa se torna um problema ambiental quando", options:["a concentração de gases que retêm calor aumenta além do natural por ação humana.","deixa de existir completamente.","ocorre apenas em florestas tropicais.","reduz a temperatura da Terra."], correct:0, explain:"O efeito estufa é natural; o problema é o aumento de gases retentores de calor pela atividade humana."},
+  {q:"Organismos que decompõem restos de outros seres vivos, devolvendo matéria ao ambiente, são chamados de", options:["decompositores.","produtores.","consumidores primários.","predadores."], correct:0, explain:"Decompositores devolvem matéria orgânica ao ambiente."}
+];
+
+var FLASH_GENETICA = [
+  {f:"Alelo", b:"Cada versão de um gene, herdada um do pai e um da mãe."},
+  {f:"Alelo dominante", b:"Se expressa mesmo com apenas uma cópia presente (representado por letra maiúscula)."},
+  {f:"Alelo recessivo", b:"Só se expressa quando estão presentes duas cópias (representado por letra minúscula)."},
+  {f:"Proporção 3:1", b:"Resultado esperado ao cruzar dois indivíduos heterozigotos (Aa x Aa): 3 partes com a característica dominante para 1 com a recessiva."},
+  {f:"Seleção natural", b:"Indivíduos com características mais vantajosas para o ambiente tendem a sobreviver e se reproduzir mais."},
+  {f:"Mutação", b:"Fonte de variabilidade genética sobre a qual a seleção natural atua."}
+];
+var QUIZ_GENETICA = [
+  {q:"Cruzando dois indivíduos heterozigotos (Aa x Aa), a proporção esperada entre descendentes com a característica dominante e a recessiva é", options:["3:1.","1:1.","1:3.","4:0."], correct:0, explain:"A primeira lei de Mendel prevê a proporção 3:1 entre dominante e recessivo nesse cruzamento."},
+  {q:"Um alelo que só se expressa quando estão presentes duas cópias é chamado de", options:["recessivo.","dominante.","mutante.","híbrido."], correct:0, explain:"O alelo recessivo só se manifesta na forma homozigota (duas cópias iguais)."},
+  {q:"Segundo a seleção natural de Darwin, indivíduos com características mais vantajosas para o ambiente tendem a", options:["sobreviver e se reproduzir mais, passando essas características adiante.","sempre sofrer mutações.","ser idênticos aos pais em tudo.","desaparecer mais rápido."], correct:0, explain:"A seleção natural favorece a sobrevivência e reprodução de quem tem características mais adaptadas ao ambiente."},
+  {q:"A fonte de variabilidade genética sobre a qual a seleção natural atua é a", options:["mutação.","homeostase.","fotossíntese.","decomposição."], correct:0, explain:"Sem mutação não há variação para a seleção natural atuar."}
+];
+
+var FLASH_FISICA = [
+  {f:"Conservação de energia", b:"Energia não se cria nem se destrói, apenas se transforma de um tipo para outro."},
+  {f:"Lei de Ohm", b:"V = R × I — relaciona tensão (V), resistência (R) e corrente elétrica (I)."},
+  {f:"Velocidade", b:"Razão entre distância percorrida e tempo gasto: v = d/t."},
+  {f:"Aceleração", b:"Razão entre a variação de velocidade e o tempo gasto nessa variação."},
+  {f:"Resistência elétrica", b:"Dificuldade que um material oferece à passagem de corrente elétrica."}
+];
+var QUIZ_FISICA = [
+  {q:"Em um circuito com resistência de 5 ohms e corrente de 3 amperes, a tensão, pela Lei de Ohm, é", options:["15 volts.","8 volts.","2 volts.","1,67 volts."], correct:0, explain:"V = R × I = 5 × 3 = 15 volts."},
+  {q:"Quando uma lâmpada transforma energia elétrica em luz e calor, isso ilustra", options:["a conservação de energia — ela não se cria nem se destrói, só se transforma.","a criação de energia nova.","a destruição total da energia elétrica.","a ausência de transformação de energia."], correct:0, explain:"A energia elétrica se transforma em luz e calor, sem ser criada ou destruída — conservação de energia."},
+  {q:"Um carro percorre 150 km em 3 horas. Sua velocidade média é", options:["50 km/h.","450 km/h.","3 km/h.","147 km/h."], correct:0, explain:"v = d/t = 150/3 = 50 km/h."},
+  {q:"Mantendo a tensão fixa em um circuito, aumentar a resistência faz a corrente elétrica", options:["diminuir.","aumentar na mesma proporção.","permanecer exatamente igual.","dobrar sempre."], correct:0, explain:"Pela Lei de Ohm (V=R×I), se V é fixo e R aumenta, I deve diminuir para manter a igualdade."}
+];
+
+var FLASH_QUIMICA = [
+  {f:"Lei de Lavoisier", b:"Em uma reação química, a massa total dos reagentes é igual à massa total dos produtos — a massa se conserva."},
+  {f:"Reagente", b:"Substância que entra em uma reação química, antes da transformação."},
+  {f:"Produto (química)", b:"Substância formada ao final de uma reação química."},
+  {f:"Estequiometria", b:"Cálculo das proporções entre quantidades de reagentes e produtos numa reação balanceada."},
+  {f:"Concentração de uma solução", b:"Quantidade de soluto presente em uma quantidade fixa de solução (ex.: gramas por litro)."}
+];
+var QUIZ_QUIMICA = [
+  {q:"Em uma reação química, a soma da massa dos reagentes, comparada à soma da massa dos produtos, deve ser", options:["igual, pela Lei de Lavoisier.","sempre menor nos produtos.","sempre maior nos produtos.","impossível de prever."], correct:0, explain:"A Lei de Lavoisier estabelece que a massa se conserva: massa dos reagentes = massa dos produtos."},
+  {q:"Uma solução tem concentração de 5 g/L. Em um frasco de 4 L dessa solução, a quantidade de soluto é", options:["20 g.","9 g.","1,25 g.","5 g."], correct:0, explain:"Quantidade de soluto = concentração x volume = 5 x 4 = 20 g."},
+  {q:"Calcular a proporção entre as quantidades de reagentes e produtos numa equação química balanceada é o objetivo da", options:["estequiometria.","homeostase.","seleção natural.","conservação de energia."], correct:0, explain:"Estequiometria é o cálculo de proporções numa reação balanceada."},
+  {q:"Em uma reação, a substância de partida, que se transforma dando origem a uma nova substância, é chamada de", options:["reagente.","produto.","solvente.","catalisador genérico."], correct:0, explain:"Reagentes são as substâncias de partida, antes da reação ocorrer."}
+];
+
+var FLASH_CORPO = [
+  {f:"Homeostase", b:"Mecanismos automáticos do corpo que mantêm condições internas (temperatura, pH...) dentro de uma faixa estável."},
+  {f:"Sistema circulatório", b:"Transporta oxigênio, nutrientes e outras substâncias pelo corpo através do sangue."},
+  {f:"Sistema digestório", b:"Quebra os alimentos em moléculas pequenas o suficiente para serem absorvidas pelo corpo."},
+  {f:"Sistema nervoso", b:"Coordena respostas rápidas do corpo a estímulos internos e externos."},
+  {f:"Vacina", b:"Apresenta ao sistema imunológico uma versão inofensiva ou inativada de um agente infeccioso, treinando defesas para uma exposição real futura."},
+  {f:"IMC", b:"Índice de Massa Corporal = peso (kg) dividido pela altura ao quadrado (m²)."}
+];
+var QUIZ_CORPO = [
+  {q:"Os mecanismos automáticos que mantêm a temperatura e o pH do corpo dentro de uma faixa estável são chamados de", options:["homeostase.","estequiometria.","seleção natural.","efeito estufa."], correct:0, explain:"Homeostase é o equilíbrio interno mantido automaticamente pelo corpo."},
+  {q:"Depois de receber uma vacina, o corpo, ao ser exposto futuramente ao agente infeccioso real,", options:["produz uma resposta imune muito mais rápida do que produziria sem a vacina.","fica mais vulnerável do que estaria sem a vacina.","não reage de forma alguma.","perde a capacidade de produzir anticorpos."], correct:0, explain:"A vacina treina o sistema imunológico previamente, tornando a resposta real muito mais rápida."},
+  {q:"Uma pessoa com 80 kg e 1,6 m de altura tem IMC de aproximadamente", options:["31,3.","12,8.","50,0.","1,28."], correct:0, explain:"IMC = peso / altura² = 80 / (1,6 x 1,6) = 80 / 2,56 ≈ 31,3."},
+  {q:"O sistema responsável por quebrar os alimentos em moléculas absorvíveis pelo corpo é o sistema", options:["digestório.","nervoso.","circulatório.","imunológico isolado."], correct:0, explain:"O sistema digestório realiza a quebra mecânica e química dos alimentos."}
+];
+
+renderFlashcards("flash-ecologia", FLASH_ECOLOGIA);
+renderQuiz("quiz-ecologia", QUIZ_ECOLOGIA);
+renderFlashcards("flash-genetica", FLASH_GENETICA);
+renderQuiz("quiz-genetica", QUIZ_GENETICA);
+renderFlashcards("flash-fisica", FLASH_FISICA);
+renderQuiz("quiz-fisica", QUIZ_FISICA);
+renderFlashcards("flash-quimica", FLASH_QUIMICA);
+renderQuiz("quiz-quimica", QUIZ_QUIMICA);
+renderFlashcards("flash-corpo", FLASH_CORPO);
+renderQuiz("quiz-corpo", QUIZ_CORPO);
 
 /* ---------------- Competência 5 builder ---------------- */
 var GENERIC_FLAGS = ["sociedade", "as pessoas", "conscientiz", "deve agir", "todos devem", "é preciso agir", "lutar contra", "se conscientizar"];
