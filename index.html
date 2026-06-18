@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENEM 2026 — Hub de Estudos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F9F2;
+  --bg-soft:#EEF0E4;
+  --card:#FFFFFF;
+  --ink:#20232B;
+  --ink-soft:#525A66;
+  --ink-faint:#5B6470;
+  --line:#D7DBC9;
+  --sidebar:#22215A;
+  --primary:#4F5FE0;
+  --primary-dark:#34409E;
+  --primary-soft:#E2E5FB;
+  --mat:#F4622B;
+  --mat-active:#C7440E;
+  --mat-text:#A23A0C;
+  --mat-soft:#FDE3D6;
+  --pink:#D6336C;
+  --pink-text:#9C1F52;
+  --pink-soft:#FBDCE7;
+  --teal:#0D9488;
+  --teal-active:#0B6F66;
+  --teal-text:#0A5C53;
+  --teal-soft:#D8F0EC;
+  --sky:#0EA5E9;
+  --sky-active:#0876AD;
+  --sky-text:#0B6E9E;
+  --sky-soft:#D8EFFC;
+  --gold:#CA8A04;
+  --gold-active:#9C6A04;
+  --gold-text:#8A6004;
+  --gold-soft:#F6E8C2;
+  --green:#15803D;
+  --green-text:#0F5C2C;
+  --green-soft:#DAF0E2;
+  --radius-sm:8px;
+  --radius:14px;
+  --radius-lg:22px;
+  --font-display:"Fraunces", serif;
+  --font-body:"Atkinson Hyperlegible", sans-serif;
+  --font-mono:"IBM Plex Mono", monospace;
+  --shadow: 0 1px 2px rgba(27,36,48,0.07), 0 8px 20px rgba(27,36,48,0.09);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; margin:0 0 .45em; line-height:1.2; color:var(--ink);}
+h1{font-size:30px;}
+h2{font-size:23px;}
+h3{font-size:18px;}
+p{margin:0 0 1em;}
+a{color:var(--primary);}
+button{font-family:var(--font-body);}
+.app{display:flex; min-height:100vh;}
+:focus-visible{outline:3px solid var(--primary); outline-offset:2px;}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  width:264px; flex-shrink:0; background:var(--sidebar); color:#EAF0F6;
+  display:flex; flex-direction:column; padding:24px 18px; position:sticky; top:0; height:100vh;
+}
+.brand{display:flex; align-items:center; gap:10px; margin-bottom:6px; padding:0 6px;}
+.brand-mark{width:34px; height:34px; border-radius:9px; background:var(--primary); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; color:#fff; font-size:17px; flex-shrink:0;}
+.brand-text{font-family:var(--font-display); font-size:17px; font-weight:600; color:#fff;}
+.brand-sub{font-size:11.5px; color:#AEB4E8; margin:2px 0 22px 6px;}
+.nav{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px; flex:1;}
+.nav-item{
+  display:flex; align-items:center; gap:11px; padding:8px 12px; border-radius:var(--radius-sm);
+  cursor:pointer; color:#D6D9F5; font-size:14.5px; transition:background .15s, color .15s;
+}
+.nav-icon{width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:rgba(255,255,255,0.08); transition:background .15s;}
+.nav-item svg{width:17px; height:17px; flex-shrink:0; color:#fff; opacity:.9;}
+.nav-item:hover{background:rgba(255,255,255,0.07); color:#fff;}
+.nav-item.disabled{opacity:.55; cursor:default;}
+.nav-item.disabled:hover{background:transparent; color:#D6D9F5;}
+.nav-c-primary .nav-icon{background:rgba(124,138,247,0.35);}
+.nav-c-teal .nav-icon{background:rgba(45,196,180,0.32);}
+.nav-c-mat .nav-icon{background:rgba(255,138,90,0.32);}
+.nav-c-pink .nav-icon{background:rgba(235,99,150,0.32);}
+.nav-c-sky .nav-icon{background:rgba(91,200,245,0.32);}
+.nav-c-gold .nav-icon{background:rgba(235,180,50,0.32);}
+.nav-c-green .nav-icon{background:rgba(85,200,130,0.32);}
+.nav-item.active{font-weight:700; color:#fff;}
+.nav-item.active .nav-icon{background:rgba(255,255,255,0.24);}
+.nav-c-primary.active{background:var(--primary);}
+.nav-c-teal.active{background:var(--teal-active);}
+.nav-c-mat.active{background:var(--mat-active);}
+.nav-c-pink.active{background:var(--pink);}
+.nav-c-sky.active{background:var(--sky-active);}
+.nav-c-gold.active{background:var(--gold-active);}
+.nav-c-green.active{background:var(--green);}
+.nav-tag{margin-left:auto; font-size:10px; font-family:var(--font-mono); background:var(--mat-active); padding:2px 6px; border-radius:6px; color:#fff; font-weight:700;}
+.sidebar-countdown{
+  margin-top:18px; background:rgba(255,255,255,0.08); border-radius:var(--radius); padding:14px 14px 12px; text-align:center;
+}
+.sidebar-countdown .num{font-family:var(--font-mono); font-size:30px; font-weight:600; color:#fff; line-height:1;}
+.sidebar-countdown .lbl{font-size:11px; color:#AEB4E8; margin-top:4px;}
+.menu-toggle{display:none;}
+
+/* ---------- Main ---------- */
+.main{flex:1; min-width:0; padding:36px 44px 70px; max-width:980px;}
+.view{display:none;}
+.view.active{display:block; animation:fade .25s ease;}
+@keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+.eyebrow{font-family:var(--font-mono); font-size:12px; letter-spacing:.04em; text-transform:uppercase; font-weight:700; margin-bottom:8px;}
+.eyebrow-primary{color:var(--primary-dark);}
+.eyebrow-teal{color:var(--teal-text);}
+.eyebrow-mat{color:var(--mat-text);}
+.eyebrow-pink{color:var(--pink-text);}
+.eyebrow-sky{color:var(--sky-text);}
+.eyebrow-gold{color:var(--gold-text);}
+.eyebrow-green{color:var(--green-text);}
+.lede{font-size:16.5px; color:var(--ink-soft); max-width:640px;}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:24px 26px; box-shadow:var(--shadow);}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+.stack{display:flex; flex-direction:column; gap:18px;}
+.section-spacer{margin-top:34px;}
+
+/* ---------- Diagnostic bars ---------- */
+.bar-row{margin-bottom:16px;}
+.bar-row:last-child{margin-bottom:0;}
+.bar-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;}
+.bar-label{font-size:14px; font-weight:700;}
+.bar-value{font-family:var(--font-mono); font-size:13px; color:var(--ink-soft);}
+.bar-track{height:11px; background:var(--bg-soft); border-radius:7px; overflow:hidden;}
+.bar-fill{height:100%; border-radius:7px;}
+.bar-fill.fill-sky{background:var(--sky);}
+.bar-fill.fill-gold{background:var(--gold);}
+.bar-fill.fill-green{background:var(--green);}
+.bar-fill.fill-mat{background:var(--mat);}
+.bar-fill.fill-pink{background:var(--pink);}
+.bar-note{font-size:12.5px; color:var(--ink-soft); margin-top:4px;}
+.flag{display:inline-block; font-size:10.5px; font-family:var(--font-mono); padding:2px 7px; border-radius:6px; margin-left:8px; vertical-align:middle; font-weight:700;}
+.flag-alert{background:var(--mat-soft); color:var(--mat-text);}
+.flag-ok{background:var(--green-soft); color:var(--green-text);}
+
+/* ---------- Quick links ---------- */
+.quick-card{border:1px solid var(--line); border-radius:var(--radius); padding:18px; background:var(--card); cursor:pointer; transition:transform .15s, box-shadow .15s; border-top:3px solid var(--line);}
+.quick-card:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
+.quick-card.qc-mat{border-top-color:var(--mat);}
+.quick-card.qc-pink{border-top-color:var(--pink);}
+.quick-card.qc-teal{border-top-color:var(--teal);}
+.quick-card .tag{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.03em; font-weight:700;}
+.quick-card .tag.tag-mat{color:var(--mat-text);}
+.quick-card .tag.tag-pink{color:var(--pink-text);}
+.quick-card .tag.tag-teal{color:var(--teal-text);}
+.quick-card h3{margin:6px 0 4px;}
+.quick-card p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+
+/* ---------- Pomodoro ---------- */
+.pomo-card{display:flex; align-items:center; gap:26px; flex-wrap:wrap;}
+.pomo-dial{width:130px; height:130px; border-radius:50%; border:7px solid var(--teal-soft); display:flex; align-items:center; justify-content:center; flex-direction:column; flex-shrink:0; transition:border-color .3s;}
+.pomo-dial[data-mode="break"]{border-color:var(--mat-soft);}
+.pomo-time{font-family:var(--font-mono); font-size:30px; font-weight:600;}
+.pomo-mode{font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-top:2px;}
+.pomo-controls{display:flex; flex-direction:column; gap:10px; flex:1; min-width:220px;}
+.pomo-buttons{display:flex; gap:8px;}
+.btn{font-size:13.5px; font-weight:700; border:none; border-radius:var(--radius-sm); padding:9px 16px; cursor:pointer; transition:opacity .15s;}
+.btn:hover{opacity:.88;}
+.btn-primary{background:var(--teal-active); color:#fff;}
+.btn-ghost{background:var(--bg-soft); color:var(--ink);}
+.pomo-settings{display:flex; gap:14px; align-items:center; font-size:13px; color:var(--ink-soft);}
+.pomo-settings input{width:48px; font-family:var(--font-mono); border:1px solid var(--line); border-radius:6px; padding:4px 6px; font-size:13px;}
+.pomo-cycles{font-size:12.5px; color:var(--ink-faint); font-family:var(--font-mono);}
+
+/* ---------- Topic blocks (Matemática) ---------- */
+.topic{border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--card); padding:26px 28px; margin-bottom:22px; scroll-margin-top:24px; border-top:4px solid var(--mat);}
+.topic-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+.topic-tag{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.03em; background:var(--mat-soft); color:var(--mat-text); padding:3px 9px; border-radius:7px; white-space:nowrap; font-weight:700;}
+.topic ul{margin:0 0 1em; padding-left:20px;}
+.topic li{margin-bottom:5px;}
+.example-box{background:var(--mat-soft); border-left:3px solid var(--mat); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 16px; margin:16px 0;}
+.example-box .ex-label{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--mat-text); margin-bottom:6px; letter-spacing:.03em; font-weight:700;}
+.subhead{font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-faint); margin:22px 0 10px; border-top:1px solid var(--line); padding-top:18px;}
+
+/* ---------- Flashcards ---------- */
+.flash-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px;}
+.flashcard{perspective:1100px; cursor:pointer; height:128px;}
+.flashcard-inner{position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d;}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg);}
+.flashcard-face{position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius); display:flex; align-items:center; justify-content:center; padding:14px; text-align:center; font-size:13.5px;}
+.flashcard-face.front{background:var(--mat-soft); color:var(--mat-text); font-weight:700;}
+.flashcard-face.back{background:var(--mat-active); color:#fff; transform:rotateY(180deg); font-family:var(--font-mono); font-size:12.5px;}
+.flash-hint{font-size:11.5px; color:var(--ink-faint); margin-top:8px;}
+
+/* ---------- Quiz ---------- */
+.quiz-card{border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; margin-bottom:12px; background:var(--bg-soft);}
+.quiz-question{font-weight:700; margin-bottom:10px; font-size:14.5px;}
+.quiz-options{display:flex; flex-direction:column; gap:7px;}
+.quiz-option{text-align:left; background:#fff; border:1px solid var(--line); border-radius:var(--radius-sm); padding:9px 12px; font-size:13.5px; cursor:pointer; font-family:var(--font-body); color:var(--ink);}
+.quiz-option:hover:not(:disabled){border-color:var(--mat);}
+.quiz-option:disabled{cursor:default;}
+.quiz-option.correct{background:var(--green-soft); border-color:var(--green); color:var(--green-text); font-weight:700;}
+.quiz-option.wrong{background:var(--mat-soft); border-color:var(--mat); color:var(--mat-text);}
+.quiz-explain{font-size:13px; color:var(--ink-soft); margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);}
+.quiz-result{text-align:center; font-family:var(--font-mono); font-weight:600; background:var(--mat-soft); color:var(--mat-text); border-radius:var(--radius); padding:14px; margin-top:6px;}
+
+/* ---------- Mind map ---------- */
+.mindmap-wrap{display:flex; justify-content:center; margin:10px 0 8px;}
+.mm-node{cursor:pointer;}
+.mm-node:hover circle{filter:brightness(1.08);}
+.mm-fo{width:100%; height:100%; display:flex; align-items:center; justify-content:center; text-align:center; font-family:var(--font-body); color:#fff; line-height:1.18; font-weight:700; padding:2px; box-sizing:border-box; pointer-events:none;}
+.mm-fo-sat{font-size:12px;}
+.mm-fo-center{font-size:14.5px; font-family:var(--font-display); font-weight:600;}
+
+/* ---------- Cronograma table ---------- */
+.timeline{display:flex; flex-direction:column; gap:14px;}
+.phase{display:flex; gap:16px; align-items:flex-start;}
+.phase-num{font-family:var(--font-mono); font-size:13px; background:var(--teal-soft); color:var(--teal-text); width:84px; flex-shrink:0; text-align:center; padding:6px 4px; border-radius:8px; font-weight:600;}
+.phase-body h4{margin:0 0 4px; font-size:15px; font-family:var(--font-body); font-weight:700;}
+.phase-body p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+
+/* ---------- Redação ---------- */
+.comp-row{display:flex; align-items:center; gap:14px; padding:11px 0; border-bottom:1px solid var(--line);}
+.comp-row:last-child{border-bottom:none;}
+.comp-id{font-family:var(--font-mono); font-weight:700; font-size:13px; background:var(--bg-soft); border-radius:7px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.comp-id.flagged{background:var(--mat-soft); color:var(--mat-text);}
+.comp-text{flex:1; min-width:0;}
+.comp-text .name{font-weight:700; font-size:13.5px;}
+.comp-text .desc{font-size:12.5px; color:var(--ink-soft);}
+.comp-score{font-family:var(--font-mono); font-size:13px; font-weight:600; white-space:nowrap;}
+
+.chip-row{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px;}
+.gomifes-chip{background:var(--pink-soft); color:var(--pink-text); border:none; border-radius:20px; padding:7px 13px; font-size:13px; cursor:pointer; font-weight:600;}
+.gomifes-chip:hover{background:var(--pink); color:#fff;}
+.gomifes-chip.selected{background:var(--pink); color:#fff;}
+
+.compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0;}
+.compare-box{border-radius:var(--radius); padding:14px 16px; font-size:13.5px;}
+.compare-box.bad{background:var(--mat-soft); color:var(--mat-text);}
+.compare-box.good{background:var(--green-soft); color:var(--green-text);}
+.compare-box .lbl{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; margin-bottom:6px; letter-spacing:.03em; font-weight:700;}
+
+.builder-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.field label{display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:var(--ink-soft);}
+.field input, .field textarea{width:100%; border:1px solid var(--line); border-radius:var(--radius-sm); padding:9px 11px; font-family:var(--font-body); font-size:13.5px; background:#fff;}
+.field input:focus, .field textarea:focus{outline:2px solid var(--pink); outline-offset:1px;}
+.field textarea{resize:vertical; min-height:46px;}
+.c5-output{background:var(--pink-soft); color:var(--pink-text); border-radius:var(--radius); padding:16px; margin-top:16px; font-size:14.5px; line-height:1.6; min-height:60px; font-weight:600;}
+.c5-warnings{display:flex; flex-direction:column; gap:6px; margin-top:10px;}
+.c5-warning{font-size:12.5px; background:var(--mat-soft); color:var(--mat-text); border-radius:8px; padding:7px 10px;}
+
+.theme-card{border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin-bottom:10px; background:var(--bg-soft); border-left:3px solid var(--pink);}
+.theme-card .tlabel{font-family:var(--font-mono); font-size:10.5px; color:var(--ink-faint); text-transform:uppercase;}
+
+/* ---------- Placeholder views ---------- */
+.placeholder{border:1.5px dashed var(--line); border-radius:var(--radius-lg); padding:46px 32px; text-align:center; color:var(--ink-soft);}
+.placeholder .ph-icon{width:46px; height:46px; margin:0 auto 14px; opacity:.6;}
+.placeholder.ph-sky .ph-icon{color:var(--sky);}
+.placeholder.ph-gold .ph-icon{color:var(--gold);}
+.placeholder.ph-green .ph-icon{color:var(--green);}
+
+/* ---------- Banco de questões reais / TRI / mapa de calor ---------- */
+.tri-box{background:var(--primary-soft); border-left:3px solid var(--primary); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 16px; margin:16px 0;}
+.tri-box .tri-label{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--primary-dark); margin-bottom:6px; letter-spacing:.03em; font-weight:700;}
+.heatmap-wrap{overflow-x:auto; margin:14px 0 6px;}
+table.heatmap{border-collapse:collapse; width:100%;}
+table.heatmap th{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--ink-faint); padding:4px 6px 8px; text-align:center; font-weight:600;}
+table.heatmap th:first-child{text-align:left;}
+table.heatmap td{padding:4px;}
+td.hm-label{font-size:13px; font-weight:700; white-space:nowrap; padding-right:10px !important;}
+.hm-cell{display:flex; align-items:center; justify-content:center; height:38px; border-radius:8px; font-family:var(--font-mono); font-size:13px; font-weight:700;}
+.hm-cell.hm-empty{background:var(--bg-soft); color:var(--ink-faint);}
+.hm-cell.hm-correct{background:var(--green-soft); color:var(--green-text);}
+.hm-cell.hm-wrong{background:var(--mat-soft); color:var(--mat-text);}
+.heatmap-legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--ink-soft); margin-top:8px;}
+.hm-dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:middle;}
+.hm-dot-empty{background:var(--bg-soft); border:1px solid var(--line);}
+.hm-dot-correct{background:var(--green);}
+.hm-dot-wrong{background:var(--mat);}
+.real-q-card{border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; margin-bottom:14px; background:var(--card);}
+.real-q-meta{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;}
+.real-q-source{font-family:var(--font-mono); font-size:10.5px; background:var(--bg-soft); color:var(--ink-soft); padding:3px 8px; border-radius:6px; align-self:center;}
+.diff-badge{font-family:var(--font-mono); font-size:10.5px; padding:3px 8px; border-radius:6px; font-weight:700; text-transform:uppercase; align-self:center;}
+.diff-facil{background:var(--green-soft); color:var(--green-text);}
+.diff-medio{background:var(--gold-soft); color:var(--gold-text);}
+.diff-dificil{background:var(--mat-soft); color:var(--mat-text);}
+
+/* ---------- Responsive & accessibility ---------- */
+@media (max-width:860px){
+  .sidebar{position:fixed; left:0; top:0; height:100vh; transform:translateX(-100%); transition:transform .2s; z-index:50; box-shadow:6px 0 22px rgba(0,0,0,0.18);}
+  .sidebar.open{transform:translateX(0);}
+  .menu-toggle{display:flex; align-items:center; gap:8px; position:sticky; top:0; background:var(--bg); padding:14px 18px; border-bottom:1px solid var(--line); z-index:10; font-weight:700; cursor:pointer;}
+  .main{padding:22px 18px 60px;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .builder-grid, .compare-grid{grid-template-columns:1fr;}
+  .bar-top{flex-direction:column; align-items:flex-start; gap:2px;}
+  .pomo-settings{width:100%; flex-wrap:wrap; row-gap:8px;}
+  h1{font-size:25px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .view.active{animation:none;}
+  .flashcard-inner{transition:none;}
+  .quick-card{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="menu-toggle" id="menu-toggle">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  Menu
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div class="brand-text">ENEM 2026</div>
+    </div>
+    <div class="brand-sub">Hub pessoal de estudos · Magabi</div>
+
+    <ul class="nav" id="nav-list">
+      <li class="nav-item nav-c-primary active" data-target="view-painel">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span>
+        Painel
+      </li>
+      <li class="nav-item nav-c-teal" data-target="view-estrategias">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
+        Central de Estratégias
+      </li>
+      <li class="nav-item nav-c-mat" data-target="view-matematica">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18c2-7 4-11 6-11s2 8 4 8 2-4 4-4"/><path d="M4 20h16" stroke-linecap="round"/></svg></span>
+        Matemática
+        <span class="nav-tag">foco</span>
+      </li>
+      <li class="nav-item nav-c-pink" data-target="view-redacao">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19l3.2-.6L18 8.6a1.6 1.6 0 0 0 0-2.3l-.3-.3a1.6 1.6 0 0 0-2.3 0L5.6 15.8 5 19z"/><path d="M4 21h16" stroke-linecap="round"/></svg></span>
+        Redação
+      </li>
+      <li class="nav-item nav-c-sky" data-target="view-linguagens">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 1 0-3.5 6.6L21 20l-1-3.5A8 8 0 0 0 21 12z"/></svg></span>
+        Linguagens
+      </li>
+      <li class="nav-item nav-c-gold" data-target="view-humanas">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9z"/></svg></span>
+        Ciências Humanas
+      </li>
+      <li class="nav-item nav-c-green" data-target="view-natureza">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4-3-7-7-7-11a7 7 0 0 1 14 0c0 4-3 8-7 11z"/><path d="M12 21V9"/></svg></span>
+        Ciências da Natureza
+      </li>
+    </ul>
+
+    <div class="sidebar-countdown">
+      <div class="num" id="countdown-days">--</div>
+      <div class="lbl">dias até 8 de novembro</div>
+    </div>
+  </aside>
+
+  <main class="main" id="app-main">
+
+    <!-- ================= PAINEL ================= -->
+    <section class="view active" id="view-painel">
+      <div class="eyebrow eyebrow-primary">Painel</div>
+      <h1>Bem-vinda de volta ao seu mapa do ENEM 2026</h1>
+      <p class="lede">Este painel parte do seu resultado real na última prova. As decisões de prioridade abaixo não são genéricas — vêm direto do seu boletim e da vista pedagógica da sua redação.</p>
+
+      <div class="card section-spacer">
+        <h2>Diagnóstico por área</h2>
+        <div class="bar-row">
+          <div class="bar-top"><span class="bar-label">Linguagens, Códigos e suas Tecnologias</span><span class="bar-value">628,5</span></div>
+          <div class="bar-track"><div class="bar-fill fill-sky" style="width:62.8%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-top"><span class="bar-label">Ciências Humanas e suas Tecnologias</span><span class="bar-value">585,5</span></div>
+          <div class="bar-track"><div class="bar-fill fill-gold" style="width:58.5%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-top"><span class="bar-label">Ciências da Natureza e suas Tecnologias</span><span class="bar-value">539,3</span></div>
+          <div class="bar-track"><div class="bar-fill fill-green" style="width:53.9%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-top"><span class="bar-label">Matemática e suas Tecnologias <span class="flag flag-alert">foco principal</span></span><span class="bar-value">395,9</span></div>
+          <div class="bar-track"><div class="bar-fill fill-mat" style="width:39.6%"></div></div>
+          <div class="bar-note">Maior queda do boletim — e a última seção do segundo dia de prova. Padrão clássico de tempo/energia esgotando antes da Matemática.</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-top"><span class="bar-label">Redação</span><span class="bar-value">560</span></div>
+          <div class="bar-track"><div class="bar-fill fill-pink" style="width:56%"></div></div>
+          <div class="bar-note">Competência 5 (proposta de intervenção) é o ponto de maior retorno rápido — veja o módulo de Redação.</div>
+        </div>
+      </div>
+
+      <div class="grid-3 section-spacer">
+        <div class="quick-card qc-mat" onclick="showView('view-matematica')">
+          <div class="tag tag-mat">Foco principal</div>
+          <h3>Matemática</h3>
+          <p>Conteúdo completo, do que mais cai ao que cai menos, com quiz e flashcards.</p>
+        </div>
+        <div class="quick-card qc-pink" onclick="showView('view-redacao')">
+          <div class="tag tag-pink">Ganho rápido</div>
+          <h3>Competência 5</h3>
+          <p>Monte propostas de intervenção com a fórmula dos 5 elementos.</p>
+        </div>
+        <div class="quick-card qc-teal" onclick="showView('view-estrategias')">
+          <div class="tag tag-teal">Gestão de tempo</div>
+          <h3>Central de Estratégias</h3>
+          <p>Pomodoro, cronograma de 20 semanas e o plano de ritmo para o dia da prova.</p>
+        </div>
+      </div>
+
+      <div class="card section-spacer">
+        <h2>O que muda no ENEM 2026</h2>
+        <p style="margin-bottom:0">As provas serão aplicadas em dois domingos, <strong>8 e 15 de novembro de 2026</strong>. O primeiro dia reúne Linguagens, Ciências Humanas e a Redação em 5h30; o segundo reúne Ciências da Natureza e Matemática em 5h, sem redação. A estrutura da redação não muda: continuam as cinco competências e os mesmos critérios que podem zerar o texto.</p>
+      </div>
+    </section>
+
+    <!-- ================= ESTRATÉGIAS ================= -->
+    <section class="view" id="view-estrategias">
+      <div class="eyebrow eyebrow-teal">Central de estratégias</div>
+      <h1>Tempo, método e ritmo</h1>
+      <p class="lede">Você já identificou o problema certo: gestão de tempo. Aqui estão as ferramentas para atacar isso de verdade, mais as técnicas de estudo que organizam todo o resto do hub.</p>
+
+      <div class="card section-spacer" id="pomo-card" data-mode="work">
+        <h2>Timer Pomodoro</h2>
+        <div class="pomo-card">
+          <div class="pomo-dial" id="pomo-dial" data-mode="work">
+            <div class="pomo-time" id="pomo-time">25:00</div>
+            <div class="pomo-mode" id="pomo-mode">Foco</div>
+          </div>
+          <div class="pomo-controls">
+            <div class="pomo-buttons">
+              <button class="btn btn-primary" id="pomo-start" onclick="startPomo()">Iniciar</button>
+              <button class="btn btn-primary" id="pomo-pause" style="display:none" onclick="pausePomo()">Pausar</button>
+              <button class="btn btn-ghost" onclick="resetPomo()">Reiniciar</button>
+            </div>
+            <div class="pomo-settings">
+              Foco <input type="number" id="pomo-work" value="25" min="5" max="90" onchange="applyPomoSettings()"> min
+              Pausa <input type="number" id="pomo-break" value="5" min="1" max="30" onchange="applyPomoSettings()"> min
+              <span class="pomo-cycles">ciclos completos: <span id="pomo-cycles">0</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section-spacer">
+        <h2>Ritmo dentro da prova</h2>
+        <p>O segundo dia tem 5 horas para 90 questões (Natureza + Matemática), sem intervalo entre as duas áreas. É exatamente aí que o tempo costuma faltar primeiro na Matemática, porque ela vem por último. A meta não é só "ser mais rápida" — é chegar na Matemática com tempo de sobra de propósito.</p>
+        <ul>
+          <li><strong>Primeira passada (cerca de 90 min em Natureza):</strong> resolva o que é direto, marque com um sinal as questões que exigem mais conta e pule para a próxima sem travar.</li>
+          <li><strong>Checkpoint na virada para Matemática:</strong> se sobrarem menos de 2h40 para as 45 questões de Matemática, é sinal de que a primeira passada em Natureza ficou lenta demais — ajuste o ritmo no próximo simulado, não na prova real.</li>
+          <li><strong>Matemática em duas ondas:</strong> primeira onda resolvendo o que reconhece de cara (proporção, porcentagem, leitura de gráfico); segunda onda voltando para geometria e funções, que pedem mais passos.</li>
+          <li><strong>Últimos 20 minutos:</strong> reservados só para preencher o cartão-resposta e revisar — nunca para resolver questão nova.</li>
+          <li><strong>Treine a transição, não só o conteúdo:</strong> nos simulados, sempre faça Natureza e Matemática juntas, na mesma ordem e no mesmo tempo da prova real. É a fadiga dessa transição que caiu na sua nota, não a Matemática isolada.</li>
+        </ul>
+      </div>
+
+      <div class="card section-spacer">
+        <h2>Por que essas técnicas (e não outras)</h2>
+        <div class="grid-2">
+          <div>
+            <h3>Recuperação ativa</h3>
+            <p style="font-size:13.5px">Responder um quiz força a memória a buscar a informação, em vez de só reler. É por isso que cada tema de Matemática tem questões — reler resumo não fixa, responder fixa.</p>
+          </div>
+          <div>
+            <h3>Repetição espaçada</h3>
+            <p style="font-size:13.5px">Os flashcards de fórmula servem para revisar em intervalos crescentes (hoje, em 2 dias, em 5 dias...), não tudo de uma vez. Volte aos mesmos cartões em dias diferentes.</p>
+          </div>
+          <div>
+            <h3>Intercalação (interleaving)</h3>
+            <p style="font-size:13.5px">Misturar Matemática com Redação ou Humanas na mesma sessão, em vez de fazer um assunto só até esgotar, ajuda o cérebro a discriminar quando usar cada estratégia.</p>
+          </div>
+          <div>
+            <h3>Codificação dual</h3>
+            <p style="font-size:13.5px">Mapa mental e cor por assunto somam uma camada visual à informação verbal. É por isso que cada área do hub tem uma cor e um mapa, não só texto.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section-spacer">
+        <h2>Cronograma sugerido — 20 semanas até a prova</h2>
+        <div class="timeline">
+          <div class="phase">
+            <div class="phase-num">Semanas 1–4</div>
+            <div class="phase-body"><h4>Fundação</h4><p>Reforço de base em Matemática (proporção, estatística, geometria), domínio da fórmula da Competência 5, 3 sessões de Pomodoro por semana intercalando matérias.</p></div>
+          </div>
+          <div class="phase">
+            <div class="phase-num">Semanas 5–10</div>
+            <div class="phase-body"><h4>Aprofundamento</h4><p>Funções e combinatória em Matemática, prática semanal de proposta de intervenção, primeiras revisões de Linguagens/Humanas/Natureza conforme forem entrando no hub.</p></div>
+          </div>
+          <div class="phase">
+            <div class="phase-num">Semanas 11–16</div>
+            <div class="phase-body"><h4>Simulados parciais</h4><p>Um bloco cronometrado por área a cada semana (45 questões, tempo oficial), redação completa quinzenal com foco em manter as cinco competências equilibradas.</p></div>
+          </div>
+          <div class="phase">
+            <div class="phase-num">Semanas 17–20</div>
+            <div class="phase-body"><h4>Simulado completo</h4><p>Dois dias inteiros no formato oficial, incluindo a transição Natureza → Matemática treinada de propósito. Última semana: revisão leve, sem conteúdo novo.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MATEMÁTICA ================= -->
+    <section class="view" id="view-matematica">
+      <div class="eyebrow eyebrow-mat">Matemática e suas Tecnologias</div>
+      <h1>Sua maior lacuna, organizada por prioridade real</h1>
+      <p class="lede">Os cinco blocos abaixo seguem a ordem de incidência nas provas anteriores do ENEM — o primeiro é o que mais aparece, o último é o que aparece menos (mas ainda vale ponto garantido).</p>
+
+      <div class="mindmap-wrap">
+        <svg viewBox="0 0 600 470" width="100%" style="max-width:560px; overflow:visible">
+          <line x1="300" y1="250" x2="300" y2="100" stroke="var(--line)" stroke-width="2"/>
+          <line x1="300" y1="250" x2="462" y2="198" stroke="var(--line)" stroke-width="2"/>
+          <line x1="300" y1="250" x2="400" y2="388" stroke="var(--line)" stroke-width="2"/>
+          <line x1="300" y1="250" x2="200" y2="388" stroke="var(--line)" stroke-width="2"/>
+          <line x1="300" y1="250" x2="138" y2="198" stroke="var(--line)" stroke-width="2"/>
+
+          <g class="mm-node" onclick="document.getElementById('mat-proporcao').scrollIntoView({behavior:'smooth'})">
+            <circle cx="300" cy="78" r="52" fill="#C7440E"/>
+            <foreignObject x="256" y="55" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Proporção e porcentagem</div></foreignObject>
+          </g>
+          <g class="mm-node" onclick="document.getElementById('mat-estatistica').scrollIntoView({behavior:'smooth'})">
+            <circle cx="462" cy="198" r="50" fill="#C7440E"/>
+            <foreignObject x="418" y="175" width="88" height="46" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Estatística e probabilidade</div></foreignObject>
+          </g>
+          <g class="mm-node" onclick="document.getElementById('mat-geometria').scrollIntoView({behavior:'smooth'})">
+            <circle cx="400" cy="388" r="50" fill="#C7440E"/>
+            <foreignObject x="356" y="367" width="88" height="42" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Geometria</div></foreignObject>
+          </g>
+          <g class="mm-node" onclick="document.getElementById('mat-funcoes').scrollIntoView({behavior:'smooth'})">
+            <circle cx="200" cy="388" r="50" fill="#C7440E"/>
+            <foreignObject x="156" y="367" width="88" height="42" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Funções</div></foreignObject>
+          </g>
+          <g class="mm-node" onclick="document.getElementById('mat-combinatoria').scrollIntoView({behavior:'smooth'})">
+            <circle cx="138" cy="198" r="50" fill="#8F6648"/>
+            <foreignObject x="94" y="173" width="88" height="50" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-sat">Combinatória, PA/PG, matrizes</div></foreignObject>
+          </g>
+
+          <circle cx="300" cy="250" r="64" fill="#7A2D0A"/>
+          <foreignObject x="246" y="222" width="108" height="56" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="mm-fo mm-fo-center">Matemática ENEM</div></foreignObject>
+        </svg>
+      </div>
+
+      <!-- TOPIC 1 -->
+      <div class="topic" id="mat-proporcao">
+        <div class="topic-head"><h2>1. Proporcionalidade, razão e porcentagem</h2><span class="topic-tag">maior incidência</span></div>
+        <p>Esse é o tema que mais aparece na prova inteira, sozinho ou escondido dentro de outro assunto (geometria, química, gráficos). Quase todo problema de contexto — preço, mistura, escala, mapa, receita — usa razão e proporção por trás.</p>
+        <ul>
+          <li><strong>Razão</strong> é a comparação entre duas grandezas (a/b). <strong>Proporção</strong> é a igualdade entre duas razões (a/b = c/d) — vale a multiplicação cruzada: a·d = b·c.</li>
+          <li><strong>Direta:</strong> quando uma grandeza aumenta, a outra aumenta na mesma proporção. Monte a tabela com as colunas na mesma direção antes de multiplicar em cruz.</li>
+          <li><strong>Inversa:</strong> quando uma aumenta, a outra diminui (mais trabalhadores, menos dias). Inverta uma das colunas antes de multiplicar em cruz.</li>
+          <li><strong>Porcentagem</strong> é só uma razão com denominador 100. Aumentos e descontos sucessivos multiplicam os fatores — nunca some as porcentagens direto.</li>
+        </ul>
+        <div class="example-box">
+          <div class="ex-label">Exemplo resolvido</div>
+          <p style="margin-bottom:6px">Uma fábrica usa 8 litros de tinta para pintar 60 m² de parede. Quantos litros são necessários para pintar 135 m²?</p>
+          <p style="margin-bottom:0; font-family:var(--font-mono); font-size:13.5px">8/60 = x/135 → 8 × 135 = 60 × x → x = 1080/60 = 18 litros</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid" id="flash-proporcao"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-proporcao"></div>
+      </div>
+
+      <!-- TOPIC 2 -->
+      <div class="topic" id="mat-estatistica">
+        <div class="topic-head"><h2>2. Estatística e probabilidade</h2><span class="topic-tag">alta incidência</span></div>
+        <p>Pouca conta complicada, mas exige leitura atenta de gráficos, tabelas e enunciados longos. O erro mais comum não é de cálculo — é de leitura do eixo ou da legenda errada.</p>
+        <ul>
+          <li><strong>Média aritmética:</strong> soma dos valores dividida pela quantidade. <strong>Média ponderada:</strong> soma de (valor × peso) dividida pela soma dos pesos.</li>
+          <li><strong>Moda</strong> é o valor que mais se repete. <strong>Mediana</strong> é o valor central de uma lista ordenada — se a quantidade for par, é a média dos dois valores do meio.</li>
+          <li>Antes de calcular qualquer coisa em um gráfico ou tabela: leia o título, os dois eixos e a legenda. Isso evita confundir linha com coluna.</li>
+          <li><strong>Probabilidade simples:</strong> casos favoráveis dividido por casos possíveis. Eventos sucessivos independentes multiplicam as probabilidades.</li>
+        </ul>
+        <div class="example-box">
+          <div class="ex-label">Exemplo resolvido</div>
+          <p style="margin-bottom:6px">Uma turma fez três provas com pesos 1, 1 e 2. As notas foram 6, 7 e 8. Qual a média final?</p>
+          <p style="margin-bottom:0; font-family:var(--font-mono); font-size:13.5px">(6×1 + 7×1 + 8×2) / (1+1+2) = (6+7+16)/4 = 29/4 = 7,25</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid" id="flash-estatistica"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-estatistica"></div>
+      </div>
+
+      <!-- TOPIC 3 -->
+      <div class="topic" id="mat-geometria">
+        <div class="topic-head"><h2>3. Geometria plana e espacial</h2><span class="topic-tag">alta incidência</span></div>
+        <p>Aparece em quase toda prova, com frequência misturada com proporção. São poucas fórmulas — o desafio é reconhecer qual usar dentro do contexto do problema.</p>
+        <ul>
+          <li><strong>Teorema de Pitágoras:</strong> hipotenusa² = cateto² + cateto². Aparece disfarçado em escada, telhado, distância entre dois pontos.</li>
+          <li><strong>Áreas:</strong> triângulo = (base × altura)/2; retângulo = base × altura; círculo = π × raio²; trapézio = ((base maior + base menor) × altura)/2.</li>
+          <li><strong>Semelhança de triângulos:</strong> lados correspondentes são proporcionais — ótima ponte com o tema de proporção.</li>
+          <li><strong>Volumes:</strong> prisma e cilindro = área da base × altura; pirâmide e cone = (área da base × altura)/3; esfera = (4/3) × π × raio³.</li>
+        </ul>
+        <div class="example-box">
+          <div class="ex-label">Exemplo resolvido</div>
+          <p style="margin-bottom:6px">Uma caixa de água cilíndrica tem raio 1 m e altura 2 m. Qual o volume aproximado, usando π ≈ 3,14?</p>
+          <p style="margin-bottom:0; font-family:var(--font-mono); font-size:13.5px">V = π × r² × h = 3,14 × 1² × 2 = 6,28 m³</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid" id="flash-geometria"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-geometria"></div>
+      </div>
+
+      <!-- TOPIC 4 -->
+      <div class="topic" id="mat-funcoes">
+        <div class="topic-head"><h2>4. Funções</h2><span class="topic-tag">média incidência</span></div>
+        <p>Funções modelam quase tudo que varia: preço, população, juros, decaimento. Identificar o tipo de função certo já elimina metade das alternativas.</p>
+        <ul>
+          <li><strong>1º grau (afim):</strong> f(x) = ax + b. Gráfico é uma reta; "a" é a taxa de variação, "b" é o valor inicial. Use quando a grandeza soma sempre o mesmo valor.</li>
+          <li><strong>2º grau (quadrática):</strong> f(x) = ax² + bx + c. Gráfico é uma parábola; vértice em x = −b/(2a). Aparece em área máxima, lançamento de projétil, lucro máximo.</li>
+          <li><strong>Exponencial:</strong> f(x) = a·b^x. Use quando a grandeza multiplica sempre o mesmo fator a cada intervalo — juros compostos, crescimento populacional, meia-vida.</li>
+          <li><strong>Logarítmica:</strong> inversa da exponencial. Aparece em escalas (pH, decibéis, Richter) e em "quanto tempo até atingir um valor".</li>
+        </ul>
+        <div class="example-box">
+          <div class="ex-label">Exemplo resolvido</div>
+          <p style="margin-bottom:6px">Um investimento de R$ 1000 rende 10% ao mês, em juros compostos. Qual o valor após 2 meses?</p>
+          <p style="margin-bottom:0; font-family:var(--font-mono); font-size:13.5px">V = 1000 × (1,1)² = 1000 × 1,21 = R$ 1210</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid" id="flash-funcoes"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-funcoes"></div>
+      </div>
+
+      <!-- TOPIC 5 -->
+      <div class="topic" id="mat-combinatoria">
+        <div class="topic-head"><h2>5. Combinatória, progressões e matrizes</h2><span class="topic-tag">menor incidência</span></div>
+        <p>Aparecem menos que os temas anteriores, mas costumam ser resolvidos rápido por quem domina o básico — ponto garantido em pouco tempo de estudo.</p>
+        <ul>
+          <li><strong>Princípio fundamental da contagem:</strong> multiplique o número de possibilidades de cada etapa.</li>
+          <li><strong>Permutação simples:</strong> n! — todas as ordens possíveis de n elementos distintos.</li>
+          <li><strong>Combinação:</strong> quando a ordem não importa. C(n,p) = n! / (p! × (n−p)!).</li>
+          <li><strong>PA (progressão aritmética):</strong> soma sempre o mesmo valor (razão). Termo geral: aₙ = a₁ + (n−1)×r.</li>
+          <li><strong>PG (progressão geométrica):</strong> multiplica sempre o mesmo valor (razão). Termo geral: aₙ = a₁ × q^(n−1).</li>
+          <li><strong>Matrizes</strong> costumam aparecer disfarçadas de tabela de produção ou de custos, com operações simples de soma ou multiplicação por número.</li>
+        </ul>
+        <div class="example-box">
+          <div class="ex-label">Exemplo resolvido</div>
+          <p style="margin-bottom:6px">De quantas formas 3 pessoas podem se sentar em 3 cadeiras numeradas?</p>
+          <p style="margin-bottom:0; font-family:var(--font-mono); font-size:13.5px">3! = 3 × 2 × 1 = 6 formas</p>
+        </div>
+        <div class="subhead">Flashcards</div>
+        <div class="flash-grid" id="flash-combinatoria"></div>
+        <div class="flash-hint">Clique no cartão para virar.</div>
+        <div class="subhead">Quiz</div>
+        <div id="quiz-combinatoria"></div>
+      </div>
+
+      <div class="topic" id="mat-banco-real">
+        <div class="topic-head"><h2>Questões reais do ENEM</h2></div>
+        <p>As questões abaixo saíram em provas oficiais do ENEM entre 2022 e 2024 — não são "estilo ENEM", são as questões originais, com gabarito oficial. Este banco vai crescer; por enquanto cobre pelo menos um nível de dificuldade em cada tema.</p>
+
+        <div class="tri-box">
+          <div class="tri-label">Como a nota é calculada (TRI)</div>
+          <p style="margin-bottom:0">A prova não soma 1 ponto por acerto. O ENEM usa a <strong>Teoria de Resposta ao Item</strong>: cada questão tem um grau de dificuldade testado previamente pelo INEP, e sua nota reflete se o <em>padrão</em> das suas respostas é coerente com um nível real de conhecimento. Acertar as fáceis e médias com consistência — mesmo errando as difíceis — vale mais do que acertar uma difícil "no chute" e errar uma fácil, porque esse segundo padrão parece sorte, não domínio. Na prática: priorize nunca perder ponto fácil, em vez de caçar a questão mais difícil da prova.</p>
+        </div>
+
+        <div class="subhead">Mapa de calor — tema × dificuldade</div>
+        <div class="heatmap-wrap">
+          <table class="heatmap">
+            <thead><tr><th></th><th>Fácil</th><th>Médio</th><th>Difícil</th></tr></thead>
+            <tbody id="heatmap-body"></tbody>
+          </table>
+        </div>
+        <div class="heatmap-legend">
+          <span><span class="hm-dot hm-dot-empty"></span>não tentada</span>
+          <span><span class="hm-dot hm-dot-correct"></span>acertou</span>
+          <span><span class="hm-dot hm-dot-wrong"></span>errou</span>
+        </div>
+        <p style="font-size:12px; color:var(--ink-faint); margin-top:8px">Classificação de dificuldade estimada por mim a partir do tipo de raciocínio exigido em cada questão — o INEP não publica esse dado questão a questão.</p>
+
+        <div class="subhead">Proporção e porcentagem</div>
+        <div id="real-proporcao"></div>
+        <div class="subhead">Estatística e probabilidade</div>
+        <div id="real-estatistica"></div>
+        <div class="subhead">Geometria</div>
+        <div id="real-geometria"></div>
+        <div class="subhead">Funções</div>
+        <div id="real-funcoes"></div>
+        <div class="subhead">Combinatória, progressões e matrizes</div>
+        <div id="real-combinatoria"></div>
+      </div>
+    </section>
+
+    <!-- ================= REDAÇÃO ================= -->
+    <section class="view" id="view-redacao">
+      <div class="eyebrow eyebrow-pink">Redação</div>
+      <h1>Da nota 560 para um texto mais redondo</h1>
+      <p class="lede">As quatro primeiras competências precisam de prática contínua de escrita. A quinta é diferente: é uma fórmula fixa, e dá para destravar rápido.</p>
+
+      <div class="card section-spacer">
+        <h2>Seu boletim por competência</h2>
+        <div class="comp-row">
+          <div class="comp-id">C1</div>
+          <div class="comp-text"><div class="name">Domínio da norma culta</div><div class="desc">Poucos desvios de gramática, pontuação e registro.</div></div>
+          <div class="comp-score">160/200</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-id">C2</div>
+          <div class="comp-text"><div class="name">Compreensão e desenvolvimento do tema</div><div class="desc">Argumentação previsível, pouco avanço além do senso comum.</div></div>
+          <div class="comp-score">120/200</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-id">C3</div>
+          <div class="comp-text"><div class="name">Organização dos argumentos</div><div class="desc">Argumentos colados aos textos motivadores, pouco articulados entre si.</div></div>
+          <div class="comp-score">120/200</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-id">C4</div>
+          <div class="comp-text"><div class="name">Coesão e mecanismos linguísticos</div><div class="desc">Conectivos repetitivos, articulação mediana entre as partes.</div></div>
+          <div class="comp-score">120/200</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-id flagged">C5</div>
+          <div class="comp-text"><div class="name">Proposta de intervenção</div><div class="desc">Vaga e tangencial ao recorte específico do tema — o foco deste módulo.</div></div>
+          <div class="comp-score" style="color:var(--mat-text)">40/200</div>
+        </div>
+      </div>
+
+      <div class="card section-spacer">
+        <h2>A fórmula da Competência 5</h2>
+        <p>Toda proposta de intervenção completa responde a cinco perguntas. Não é inspiração — é checklist.</p>
+        <ul>
+          <li><strong>Agente</strong> — quem vai fazer? Precisa ser específico e, de preferência, coletivo (não "uma pessoa").</li>
+          <li><strong>Ação</strong> — o que esse agente vai fazer, de forma concreta?</li>
+          <li><strong>Modo/meio</strong> — como essa ação será executada na prática?</li>
+          <li><strong>Finalidade</strong> — para quê? Qual resultado se espera?</li>
+          <li><strong>Detalhamento</strong> — uma informação extra sobre qualquer um dos quatro itens acima, que não estava implícita antes. É o que separa 160 de 200 pontos.</li>
+        </ul>
+
+        <div class="compare-grid">
+          <div class="compare-box bad">
+            <div class="lbl">Elemento nulo</div>
+            "A sociedade precisa se conscientizar e o governo deve agir para resolver o problema."
+          </div>
+          <div class="compare-box good">
+            <div class="lbl">Proposta completa</div>
+            "O Ministério da Educação deve ampliar o acesso à internet nas escolas públicas, por meio de parcerias com operadoras de telefonia, a fim de reduzir a desigualdade digital, priorizando primeiro as regiões rurais."
+          </div>
+        </div>
+
+        <div class="subhead">Agentes possíveis — GOMIFES</div>
+        <p style="font-size:13.5px">Clique em um agente para preencher o campo abaixo automaticamente.</p>
+        <div class="chip-row">
+          <button class="gomifes-chip" data-value="O Governo Federal, em parceria com os estados,">Governo</button>
+          <button class="gomifes-chip" data-value="Organizações não governamentais voltadas à causa">ONGs</button>
+          <button class="gomifes-chip" data-value="Os veículos de mídia e as redes sociais">Mídia</button>
+          <button class="gomifes-chip" data-value="As instituições de ensino, em parceria com as famílias,">Instituição social</button>
+          <button class="gomifes-chip" data-value="Empresas e fundações, por meio de programas de responsabilidade social,">Filantropia</button>
+          <button class="gomifes-chip" data-value="Instituições religiosas e comunitárias">Igreja</button>
+          <button class="gomifes-chip" data-value="A sociedade civil organizada, por meio de associações de bairro,">Sociedade</button>
+        </div>
+
+        <div class="subhead">Monte sua proposta</div>
+        <div class="builder-grid">
+          <div class="field"><label>Agente</label><input id="c5-agente" oninput="buildC5()" placeholder="Ex: O Ministério da Saúde"></div>
+          <div class="field"><label>Ação</label><input id="c5-acao" oninput="buildC5()" placeholder="Ex: ampliar o acesso a postos de saúde"></div>
+          <div class="field"><label>Modo / meio</label><input id="c5-modo" oninput="buildC5()" placeholder="Ex: parcerias com prefeituras"></div>
+          <div class="field"><label>Finalidade</label><input id="c5-fim" oninput="buildC5()" placeholder="Ex: reduzir o tempo de espera por atendimento"></div>
+        </div>
+        <div class="field" style="margin-top:14px"><label>Detalhamento</label><textarea id="c5-detalhe" oninput="buildC5()" placeholder="Ex: priorizando bairros com menor índice de cobertura."></textarea></div>
+
+        <div class="c5-output" id="c5-output">Preencha os campos para montar sua proposta.</div>
+        <div class="c5-warnings" id="c5-warnings"></div>
+      </div>
+
+      <div class="card section-spacer">
+        <h2>Temas para treinar só a proposta</h2>
+        <p style="font-size:13.5px">Não escreva o texto inteiro nesses — o objetivo é treinar a Competência 5 isoladamente, em poucos minutos, várias vezes por semana.</p>
+        <div class="theme-card"><div class="tlabel">Tema de treino</div>Desafios da permanência de jovens do ensino médio na escola pública</div>
+        <div class="theme-card"><div class="tlabel">Tema de treino</div>Caminhos para reduzir a desinformação em redes sociais</div>
+        <div class="theme-card"><div class="tlabel">Tema de treino</div>O acesso à saúde mental para adolescentes no Brasil</div>
+      </div>
+    </section>
+
+    <!-- ================= PLACEHOLDERS ================= -->
+    <section class="view" id="view-linguagens">
+      <div class="eyebrow eyebrow-sky">Linguagens, Códigos e suas Tecnologias</div>
+      <h1>Em construção</h1>
+      <div class="placeholder ph-sky section-spacer">
+        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a8 8 0 1 0-3.5 6.6L21 20l-1-3.5A8 8 0 0 0 21 12z"/></svg>
+        <p style="margin:0">Este módulo entra na próxima etapa: Português, Literatura, Língua Estrangeira, Artes e Tecnologias da Informação e Comunicação.</p>
+      </div>
+    </section>
+    <section class="view" id="view-humanas">
+      <div class="eyebrow eyebrow-gold">Ciências Humanas e suas Tecnologias</div>
+      <h1>Em construção</h1>
+      <div class="placeholder ph-gold section-spacer">
+        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9z"/></svg>
+        <p style="margin:0">Este módulo entra na próxima etapa: História, Geografia, Filosofia e Sociologia, com as pontes para o repertório de redação.</p>
+      </div>
+    </section>
+    <section class="view" id="view-natureza">
+      <div class="eyebrow eyebrow-green">Ciências da Natureza e suas Tecnologias</div>
+      <h1>Em construção</h1>
+      <div class="placeholder ph-green section-spacer">
+        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21c-4-3-7-7-7-11a7 7 0 0 1 14 0c0 4-3 8-7 11z"/><path d="M12 21V9"/></svg>
+        <p style="margin:0">Este módulo entra na próxima etapa: Biologia, Física e Química, com as pontes para Matemática.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ---------------- Navigation ---------------- */
+function showView(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.target === id));
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".nav-item").forEach(n => {
+  n.addEventListener("click", () => showView(n.dataset.target));
+});
+document.getElementById("menu-toggle").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+/* ---------------- Countdown ---------------- */
+function updateCountdown(){
+  var target = new Date("2026-11-08T08:00:00-03:00");
+  var now = new Date();
+  var days = Math.ceil((target - now) / (1000*60*60*24));
+  document.getElementById("countdown-days").textContent = days > 0 ? days : 0;
+}
+updateCountdown();
+
+/* ---------------- Pomodoro ---------------- */
+var pomoState = { mode:"work", secondsLeft:25*60, running:false, cycles:0, workMin:25, breakMin:5 };
+var pomoInterval = null;
+
+function pomoTick(){
+  if(pomoState.secondsLeft <= 0){
+    if(pomoState.mode === "work"){
+      pomoState.cycles++;
+      pomoState.mode = "break";
+      pomoState.secondsLeft = pomoState.breakMin*60;
+    } else {
+      pomoState.mode = "work";
+      pomoState.secondsLeft = pomoState.workMin*60;
+    }
+    playBeep();
+    renderPomoMode();
+  } else {
+    pomoState.secondsLeft--;
+  }
+  renderPomoTime();
+}
+function startPomo(){
+  if(pomoState.running) return;
+  pomoState.running = true;
+  pomoInterval = setInterval(pomoTick, 1000);
+  renderPomoButtons();
+}
+function pausePomo(){
+  pomoState.running = false;
+  clearInterval(pomoInterval);
+  renderPomoButtons();
+}
+function resetPomo(){
+  pausePomo();
+  pomoState.mode = "work";
+  pomoState.secondsLeft = pomoState.workMin*60;
+  pomoState.cycles = 0;
+  renderPomoMode();
+  renderPomoTime();
+  document.getElementById("pomo-cycles").textContent = 0;
+}
+function applyPomoSettings(){
+  var w = parseInt(document.getElementById("pomo-work").value) || 25;
+  var b = parseInt(document.getElementById("pomo-break").value) || 5;
+  pomoState.workMin = w;
+  pomoState.breakMin = b;
+  resetPomo();
+}
+function renderPomoTime(){
+  var m = String(Math.floor(pomoState.secondsLeft/60)).padStart(2,"0");
+  var s = String(pomoState.secondsLeft%60).padStart(2,"0");
+  document.getElementById("pomo-time").textContent = m + ":" + s;
+  document.getElementById("pomo-cycles").textContent = pomoState.cycles;
+}
+function renderPomoMode(){
+  var label = pomoState.mode === "work" ? "Foco" : "Pausa";
+  document.getElementById("pomo-mode").textContent = label;
+  document.getElementById("pomo-card").dataset.mode = pomoState.mode;
+  document.getElementById("pomo-dial").dataset.mode = pomoState.mode;
+}
+function renderPomoButtons(){
+  document.getElementById("pomo-start").style.display = pomoState.running ? "none" : "inline-flex";
+  document.getElementById("pomo-pause").style.display = pomoState.running ? "inline-flex" : "none";
+}
+function playBeep(){
+  try{
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 660;
+    gain.gain.value = 0.05;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    setTimeout(function(){ osc.stop(); ctx.close(); }, 400);
+  }catch(e){}
+}
+renderPomoTime();
+
+/* ---------------- Quiz renderer ---------------- */
+function renderQuiz(containerId, data){
+  var el = document.getElementById(containerId);
+  var score = 0, answered = 0;
+  el.innerHTML = "";
+  data.forEach(function(q, qi){
+    var card = document.createElement("div");
+    card.className = "quiz-card";
+    var qText = document.createElement("p");
+    qText.className = "quiz-question";
+    qText.textContent = (qi+1) + ". " + q.q;
+    card.appendChild(qText);
+    var optWrap = document.createElement("div");
+    optWrap.className = "quiz-options";
+    var buttons = [];
+    q.options.forEach(function(opt, oi){
+      var btn = document.createElement("button");
+      btn.className = "quiz-option";
+      btn.textContent = opt;
+      buttons.push(btn);
+      btn.addEventListener("click", function(){
+        if(optWrap.dataset.locked) return;
+        optWrap.dataset.locked = "true";
+        buttons.forEach(function(b){ b.disabled = true; });
+        if(oi === q.correct){
+          btn.classList.add("correct");
+          score++;
+        } else {
+          btn.classList.add("wrong");
+          buttons[q.correct].classList.add("correct");
+        }
+        answered++;
+        var exp = document.createElement("p");
+        exp.className = "quiz-explain";
+        exp.textContent = q.explain;
+        card.appendChild(exp);
+        if(answered === data.length){
+          var result = document.createElement("div");
+          result.className = "quiz-result";
+          var pct = score / data.length;
+          var msg = pct === 1 ? "Gabaritou — todas corretas." : pct >= 0.7 ? "Muito bem, está quase lá." : pct >= 0.4 ? "Bom começo — vale revisar as explicações acima." : "Releia as explicações com calma antes de tentar de novo.";
+          result.innerHTML = "Resultado: " + score + " de " + data.length + " corretas.<br><span style=\"font-family:var(--font-body); font-weight:400; font-size:13px;\">" + msg + "</span>";
+          el.appendChild(result);
+        }
+      });
+      optWrap.appendChild(btn);
+    });
+    card.appendChild(optWrap);
+    el.appendChild(card);
+  });
+}
+
+/* ---------------- Flashcard renderer ---------------- */
+function renderFlashcards(containerId, data){
+  var el = document.getElementById(containerId);
+  el.innerHTML = "";
+  data.forEach(function(card){
+    var wrap = document.createElement("div");
+    wrap.className = "flashcard";
+    var inner = document.createElement("div");
+    inner.className = "flashcard-inner";
+    var front = document.createElement("div");
+    front.className = "flashcard-face front";
+    front.textContent = card.f;
+    var back = document.createElement("div");
+    back.className = "flashcard-face back";
+    back.textContent = card.b;
+    inner.appendChild(front);
+    inner.appendChild(back);
+    wrap.appendChild(inner);
+    wrap.addEventListener("click", function(){ wrap.classList.toggle("flipped"); });
+    el.appendChild(wrap);
+  });
+}
+
+/* ---------------- Math data ---------------- */
+var FLASH_PROPORCAO = [
+  {f:"Regra de três simples direta", b:"Multiplica em cruz mantendo as colunas na mesma direção: a/b = c/d -> a x d = b x c"},
+  {f:"Regra de três simples inversa", b:"Inverte uma das colunas antes de multiplicar em cruz (uma grandeza sobe, a outra desce)"},
+  {f:"Aumento percentual de x%", b:"Valor final = Valor inicial x (1 + x/100)"},
+  {f:"Desconto percentual de x%", b:"Valor final = Valor inicial x (1 - x/100)"}
+];
+var QUIZ_PROPORCAO = [
+  {q:"Uma receita usa 3 xícaras de farinha para 12 biscoitos. Quantas xícaras são necessárias para 20 biscoitos?", options:["4","5","6","7"], correct:1, explain:"3/12 = x/20 -> 3 x 20 = 12 x x -> x = 60/12 = 5 xícaras."},
+  {q:"6 pedreiros constroem um muro em 10 dias. Trabalhando no mesmo ritmo, quantos dias 12 pedreiros levariam?", options:["20 dias","10 dias","5 dias","3 dias"], correct:2, explain:"Grandezas inversamente proporcionais: 6x10 = 12x x -> x = 5 dias."},
+  {q:"Um produto de R$ 80 recebeu dois descontos sucessivos de 10%. Qual o preço final?", options:["R$ 64,80","R$ 64,00","R$ 65,60","R$ 72,00"], correct:0, explain:"80 x 0,9 x 0,9 = 80 x 0,81 = R$ 64,80. Descontos sucessivos multiplicam os fatores."}
+];
+
+var FLASH_ESTATISTICA = [
+  {f:"Mediana com número par de valores", b:"Média dos dois valores centrais, depois de ordenar a lista"},
+  {f:"Fórmula de probabilidade simples", b:"P = casos favoráveis / casos possíveis"},
+  {f:"Média ponderada", b:"Soma de (valor x peso) dividida pela soma dos pesos"}
+];
+var QUIZ_ESTATISTICA = [
+  {q:"Em uma lista ordenada {2, 4, 5, 7, 9, 12}, qual é a mediana?", options:["5","6","7","4"], correct:1, explain:"Número par de valores: média dos dois centrais (5 e 7) = 6."},
+  {q:"Uma urna tem 4 bolas vermelhas e 6 azuis. Qual a probabilidade de sortear uma bola vermelha?", options:["4/10","6/10","4/6","1/4"], correct:0, explain:"Casos favoráveis (4) sobre casos possíveis (10) = 4/10."},
+  {q:"Um gráfico de colunas mostra vendas por mês. Antes de comparar dois meses, o primeiro passo é:", options:["Calcular a média geral","Ler título, eixos e legenda","Somar todas as colunas","Ignorar a legenda"], correct:1, explain:"A maioria dos erros em questões de gráfico vem de ler o eixo ou a legenda errada, não de cálculo."}
+];
+
+var FLASH_GEOMETRIA = [
+  {f:"Teorema de Pitágoras", b:"hipotenusa² = cateto² + cateto²"},
+  {f:"Área do círculo", b:"A = π x raio²"},
+  {f:"Volume do cilindro", b:"V = π x raio² x altura"},
+  {f:"Volume do cone", b:"V = (π x raio² x altura) / 3"}
+];
+var QUIZ_GEOMETRIA = [
+  {q:"Uma escada de 5 m está apoiada a 3 m do chão até a parede. A que altura da parede ela chega?", options:["3 m","4 m","5 m","8 m"], correct:1, explain:"Pitágoras: 5² = 3² + altura² -> altura² = 25 - 9 = 16 -> altura = 4 m."},
+  {q:"Um terreno triangular tem base 10 m e altura 6 m. Qual é a área?", options:["60 m²","30 m²","16 m²","20 m²"], correct:1, explain:"Área = (base x altura)/2 = (10x6)/2 = 30 m²."},
+  {q:"Dois triângulos semelhantes têm razão de semelhança 2. Se um lado do menor mede 5 cm, o lado correspondente do maior mede:", options:["5 cm","7 cm","10 cm","2,5 cm"], correct:2, explain:"Em triângulos semelhantes os lados correspondentes são proporcionais: 5 x 2 = 10 cm."}
+];
+
+var FLASH_FUNCOES = [
+  {f:"Função do 1º grau", b:"f(x) = ax + b, gráfico é uma reta, a = taxa de variação"},
+  {f:"Vértice da parábola (2º grau)", b:"x = -b / (2a)"},
+  {f:"Juros compostos", b:"V = V0 x (1 + i)^t"},
+  {f:"Quando usar função exponencial", b:"Quando a grandeza multiplica sempre o mesmo fator a cada intervalo de tempo"}
+];
+var QUIZ_FUNCOES = [
+  {q:"Uma corrida de táxi custa R$ 4 fixos mais R$ 2 por km. Qual função representa o preço para x km?", options:["f(x) = 2x + 4","f(x) = 4x + 2","f(x) = 4x","f(x) = 2x"], correct:0, explain:"Valor fixo (4) mais taxa por km (2x): f(x) = 2x + 4, uma função do 1º grau."},
+  {q:"Uma população de bactérias dobra a cada hora, partindo de 100. Qual o tipo de função que modela isso?", options:["1º grau","2º grau","Exponencial","Logarítmica"], correct:2, explain:"A grandeza multiplica sempre pelo mesmo fator (2) a cada intervalo: função exponencial, f(t) = 100 x 2^t."},
+  {q:"Na função f(x) = x² - 4x + 3, em que valor de x está o vértice da parábola?", options:["x = 1","x = 2","x = -2","x = 4"], correct:1, explain:"x = -b/(2a) = -(-4)/(2x1) = 4/2 = 2."}
+];
+
+var FLASH_COMBINATORIA = [
+  {f:"Combinação C(n,p)", b:"n! / (p! x (n-p)!)"},
+  {f:"Termo geral da PA", b:"aₙ = a₁ + (n-1) x r"},
+  {f:"Termo geral da PG", b:"aₙ = a₁ x q^(n-1)"}
+];
+var QUIZ_COMBINATORIA = [
+  {q:"De quantas formas é possível escolher 2 alunos entre 5, para formar uma dupla (sem ordem)?", options:["20","10","5","8"], correct:1, explain:"C(5,2) = 5!/(2! x 3!) = 10."},
+  {q:"Uma PA tem primeiro termo 3 e razão 4. Qual é o 6º termo?", options:["19","23","27","21"], correct:1, explain:"a6 = 3 + (6-1) x 4 = 3 + 20 = 23."},
+  {q:"Uma senha tem 2 letras seguidas de 2 números, sem repetição entre as posições. Pelo princípio fundamental da contagem, o total de etapas a multiplicar é:", options:["2","4","6","8"], correct:1, explain:"São 4 posições (etapas) independentes a preencher: letra, letra, número, número -> 4 fatores a multiplicar."}
+];
+
+renderFlashcards("flash-proporcao", FLASH_PROPORCAO);
+renderQuiz("quiz-proporcao", QUIZ_PROPORCAO);
+renderFlashcards("flash-estatistica", FLASH_ESTATISTICA);
+renderQuiz("quiz-estatistica", QUIZ_ESTATISTICA);
+renderFlashcards("flash-geometria", FLASH_GEOMETRIA);
+renderQuiz("quiz-geometria", QUIZ_GEOMETRIA);
+renderFlashcards("flash-funcoes", FLASH_FUNCOES);
+renderQuiz("quiz-funcoes", QUIZ_FUNCOES);
+renderFlashcards("flash-combinatoria", FLASH_COMBINATORIA);
+renderQuiz("quiz-combinatoria", QUIZ_COMBINATORIA);
+
+/* ---------------- Banco de questões reais + mapa de calor ---------------- */
+var REAL_TOPICS = ["proporcao","estatistica","geometria","funcoes","combinatoria"];
+var REAL_TOPIC_LABELS = {proporcao:"Proporção", estatistica:"Estatística", geometria:"Geometria", funcoes:"Funções", combinatoria:"Combinatória"};
+var REAL_DIFFS = ["facil","medio","dificil"];
+var realState = {};
+REAL_TOPICS.forEach(function(t){ realState[t] = {facil:null, medio:null, dificil:null}; });
+
+var REAL_QUESTIONS = {
+  proporcao: [
+    {dif:"facil", year:"ENEM 2023 PPL", q:"Um estudante de arquitetura projetou um prédio de 32 m de altura a ser construído em uma maquete, em papel-cartão, na escala 1:50. Nesse caso, na maquete, a altura do prédio mede", options:["0,32 m.","0,50 m.","0,64 m.","1,00 m.","1,32 m."], correct:2, explain:"Escala 1:50 -> 32 / 50 = 0,64 m."},
+    {dif:"medio", year:"ENEM 2024 PPL", q:"Pesquisadores registraram os volumes de chuva e os dias de precipitação em cinco reservatórios: I: 350 mm em 29 dias; II: 382 mm em 30 dias; III: 390 mm em 31 dias; IV: 389 mm em 33 dias; V: 338 mm em 29 dias. Um dos parâmetros usados é a razão entre o volume de chuva e a quantidade de dias em cada reservatório. A maior razão se verifica com os dados do reservatório", options:["I.","II.","III.","IV.","V."], correct:1, explain:"I: 350/29≈12,07. II: 382/30≈12,73. III: 390/31≈12,58. IV: 389/33≈11,79. V: 338/29≈11,66. Maior razão: II."},
+    {dif:"dificil", year:"ENEM 2024", q:"Uma empresa de engenharia foi contratada por R$ 71250,00. 40% desse valor será dividido entre três engenheiros, de forma proporcional ao total de horas trabalhadas: engenheiro I — 4 dias de 5,5h; engenheiro II — 5 dias de 4h; engenheiro III — 6 dias de 2,5h. Qual a maior diferença, em real, entre os valores recebidos por dois desses engenheiros?", options:["1000","1500","3500","3800","5250"], correct:2, explain:"Total a dividir: 40% de 71250 = 28500. Horas: I=22h, II=20h, III=15h (total 57h). Valor/hora ≈ 500. I=11000, II=10000, III=7500. Maior diferença: 11000-7500=3500."}
+  ],
+  estatistica: [
+    {dif:"medio", year:"ENEM 2023 PPL", q:"Uma fábrica analisou cinco unidades de cada um de cinco lotes de uma peça que deve ter 10 cm. As medidas, em cm, foram: lote I: 9,80; 10,30; 10,30; 10,30; 10,30. lote II: 10,55; 10,58; 10,58; 10,60; 10,60. lote III: 9,80; 9,80; 10,00; 10,00; 10,20. lote IV: 9,90; 9,90; 9,90; 10,20; 10,20. lote V: 9,30; 9,30; 9,50; 9,50; 9,50. Será descartado o lote com maior amplitude (maior valor menos menor valor). A fábrica descartará o lote", options:["I.","II.","III.","IV.","V."], correct:0, explain:"Amplitude = maior - menor. I: 10,30-9,80=0,50 (a maior). II: 0,05. III: 0,40. IV: 0,30. V: 0,20."},
+    {dif:"dificil", year:"ENEM 2022 PPL", q:"Uma empresa afirma que o índice de germinação de suas sementes é de 90%. Dez cooperados anotaram as porcentagens de germinação de suas próprias sementes: 90%, 65%, 70%, 75%, 95%, 95%, 90%, 80%, 80% e 90%. Eles querem escolher, entre cinco frases, a única que é verdadeira ao comparar essas porcentagens com o índice anunciado (90%) usando média, mediana ou moda. A frase verdadeira é a que afirma que a", options:["média de germinação é superior ao índice anunciado.","mediana de germinação é superior ao índice anunciado.","média de germinação é igual ao índice anunciado.","moda de germinação é igual ao índice anunciado.","mediana de germinação é igual ao índice anunciado."], correct:3, explain:"Ordenando: 65,70,75,80,80,90,90,90,95,95. Moda = 90 (aparece 3 vezes) = índice anunciado. Média=83 e mediana=85, nenhuma das duas é igual a 90."}
+  ],
+  geometria: [
+    {dif:"medio", year:"ENEM 2024", q:"Um jardineiro tem k metros lineares de cerca para fazer um jardim ornamental, que deve ter a forma de um triângulo equilátero, um quadrado ou um hexágono regular — escolhendo a forma de maior área. O jardineiro escolherá a forma de", options:["hexágono regular, com área (k²√3)/24.","hexágono regular, com área (3k²√3)/2.","quadrado, com área k²/16.","triângulo equilátero, com área (k²√3)/36.","triângulo equilátero, com área (k²√3)/4."], correct:0, explain:"Para o mesmo perímetro k, quanto mais lados a figura regular tem, maior a área (desigualdade isoperimétrica). Calculando os três casos, o hexágono vence com área (k²√3)/24."}
+  ],
+  funcoes: [
+    {dif:"medio", year:"ENEM 2024 PPL", q:"Uma escola comparou cinco empresas de aluguel de fotocopiadora para uma demanda de 12000 cópias mensais. O custo total C, para x cópias, é: empresa I: C=500+0,40x; II: C=800+0,50x; III: C=2000+0,20x; IV: C=1100+0,25x; V: C=600+0,30x. A escola escolheu a empresa de menor custo para 12000 cópias. A empresa escolhida foi a", options:["I.","II.","III.","IV.","V."], correct:3, explain:"Substituindo x=12000: I=5300, II=6800, III=4400, IV=4100, V=4200. Menor custo: empresa IV."}
+  ],
+  combinatoria: [
+    {dif:"dificil", year:"ENEM 2023", q:"Um cliente ganha um voucher se tirar, ao acaso, uma bolinha preta de cada uma de duas urnas A e B (só bolinhas pretas e brancas). Hoje, P(preta em A)=20% e P(preta em B)=25%. A urna B tem 4 bolinhas pretas. O gerente quer adicionar bolinhas brancas à urna B para que a probabilidade de o cliente ganhar o voucher fique ≤ 1%, mantendo a regra. Qual é o número mínimo de bolinhas brancas a adicionar?", options:["20.","60.","64.","68.","80."], correct:2, explain:"Quer-se P(A)×P(B) ≤ 1%, ou seja, 20% × P(B) ≤ 1% -> P(B) ≤ 5%. Com 4 pretas, o total da urna B precisa ser ≥ 80 (4/80=5%). A urna já tinha 16 bolinhas (4 pretas + 12 brancas), então é preciso adicionar 80-16=64 bolinhas brancas."}
+  ]
+};
+
+function diffLabel(d){ return d === "facil" ? "Fácil" : d === "medio" ? "Médio" : "Difícil"; }
+
+function renderRealBank(){
+  REAL_TOPICS.forEach(function(topic){
+    var el = document.getElementById("real-" + topic);
+    if(!el) return;
+    el.innerHTML = "";
+    REAL_QUESTIONS[topic].forEach(function(item){
+      var card = document.createElement("div");
+      card.className = "real-q-card";
+      var meta = document.createElement("div");
+      meta.className = "real-q-meta";
+      var diffBadge = document.createElement("span");
+      diffBadge.className = "diff-badge diff-" + item.dif;
+      diffBadge.textContent = diffLabel(item.dif);
+      var srcBadge = document.createElement("span");
+      srcBadge.className = "real-q-source";
+      srcBadge.textContent = item.year;
+      meta.appendChild(diffBadge);
+      meta.appendChild(srcBadge);
+      card.appendChild(meta);
+      var qText = document.createElement("p");
+      qText.className = "quiz-question";
+      qText.textContent = item.q;
+      card.appendChild(qText);
+      var optWrap = document.createElement("div");
+      optWrap.className = "quiz-options";
+      var buttons = [];
+      item.options.forEach(function(opt, oi){
+        var btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.textContent = opt;
+        buttons.push(btn);
+        btn.addEventListener("click", function(){
+          if(optWrap.dataset.locked) return;
+          optWrap.dataset.locked = "true";
+          buttons.forEach(function(b){ b.disabled = true; });
+          var isCorrect = (oi === item.correct);
+          if(isCorrect){ btn.classList.add("correct"); }
+          else { btn.classList.add("wrong"); buttons[item.correct].classList.add("correct"); }
+          var exp = document.createElement("p");
+          exp.className = "quiz-explain";
+          exp.textContent = item.explain;
+          card.appendChild(exp);
+          realState[topic][item.dif] = isCorrect;
+          renderHeatmap();
+        });
+        optWrap.appendChild(btn);
+      });
+      card.appendChild(optWrap);
+      el.appendChild(card);
+    });
+  });
+}
+
+function renderHeatmap(){
+  var body = document.getElementById("heatmap-body");
+  if(!body) return;
+  body.innerHTML = "";
+  REAL_TOPICS.forEach(function(topic){
+    var tr = document.createElement("tr");
+    var labelTd = document.createElement("td");
+    labelTd.className = "hm-label";
+    labelTd.textContent = REAL_TOPIC_LABELS[topic];
+    tr.appendChild(labelTd);
+    REAL_DIFFS.forEach(function(dif){
+      var td = document.createElement("td");
+      var hasQuestion = REAL_QUESTIONS[topic].some(function(q){ return q.dif === dif; });
+      var cell = document.createElement("div");
+      var state = realState[topic][dif];
+      if(!hasQuestion){ cell.className = "hm-cell hm-empty"; cell.textContent = "—"; }
+      else if(state === null){ cell.className = "hm-cell hm-empty"; cell.textContent = "?"; }
+      else if(state === true){ cell.className = "hm-cell hm-correct"; cell.textContent = "✓"; }
+      else { cell.className = "hm-cell hm-wrong"; cell.textContent = "✕"; }
+      td.appendChild(cell);
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+}
+
+renderRealBank();
+renderHeatmap();
+
+/* ---------------- Competência 5 builder ---------------- */
+var GENERIC_FLAGS = ["sociedade", "as pessoas", "conscientiz", "deve agir", "todos devem", "é preciso agir", "lutar contra", "se conscientizar"];
+
+document.querySelectorAll(".gomifes-chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll(".gomifes-chip").forEach(function(c){ c.classList.remove("selected"); });
+    chip.classList.add("selected");
+    document.getElementById("c5-agente").value = chip.dataset.value;
+    buildC5();
+  });
+});
+
+function buildC5(){
+  var agente = document.getElementById("c5-agente").value.trim();
+  var acao = document.getElementById("c5-acao").value.trim();
+  var modo = document.getElementById("c5-modo").value.trim();
+  var fim = document.getElementById("c5-fim").value.trim();
+  var det = document.getElementById("c5-detalhe").value.trim();
+  var warnEl = document.getElementById("c5-warnings");
+  var outEl = document.getElementById("c5-output");
+  warnEl.innerHTML = "";
+
+  var warnings = [];
+  if(!agente) warnings.push("Falta o agente: quem vai fazer?");
+  if(!acao) warnings.push("Falta a ação: o que esse agente vai fazer?");
+  if(!modo) warnings.push("Sem modo/meio, a banca pode considerar a ação incompleta.");
+  if(!fim) warnings.push("Sem finalidade, falta o \"para quê\" da proposta.");
+  if(!det) warnings.push("Sem detalhamento, você perde os pontos finais da competência.");
+
+  var lowerAll = (agente + " " + acao).toLowerCase();
+  var genericHit = null;
+  for(var gi=0; gi<GENERIC_FLAGS.length; gi++){
+    if(lowerAll.indexOf(GENERIC_FLAGS[gi]) !== -1){ genericHit = GENERIC_FLAGS[gi]; break; }
+  }
+  if(genericHit){
+    warnings.push("Atenção: termo genérico encontrado (\"" + genericHit + "\"). Sem um agente ou ação específicos, isso tende a virar elemento nulo.");
+  }
+
+  warnings.forEach(function(w){
+    var div = document.createElement("div");
+    div.className = "c5-warning";
+    div.textContent = w;
+    warnEl.appendChild(div);
+  });
+
+  var text = "";
+  if(agente) text += agente + " deve " + (acao || "[ação]");
+  if(modo) text += ", por meio de " + modo;
+  if(fim) text += ", a fim de " + fim;
+  if(det) text += ". " + det;
+  outEl.textContent = text || "Preencha os campos para montar sua proposta.";
+}
+</script>
+</body>
+</html>
