@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ENEM 2026 — Hub de Estudos</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#22215A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ENEM 2026">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -139,6 +146,9 @@ button{font-family:var(--font-body);}
 .bar-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;}
 .bar-label{font-size:14px; font-weight:700;}
 .bar-value{font-family:var(--font-mono); font-size:13px; color:var(--ink-soft);}
+.bar-input{font-family:var(--font-mono); font-size:13px; color:var(--ink); width:64px; text-align:right; border:1px solid var(--line); border-radius:6px; padding:3px 7px; background:var(--card);}
+.bar-input:focus-visible{outline:2px solid var(--primary);}
+.bar-input::placeholder{color:var(--ink-faint);}
 .bar-track{height:11px; background:var(--bg-soft); border-radius:7px; overflow:hidden;}
 .bar-fill{height:100%; border-radius:7px;}
 .bar-fill.fill-sky{background:var(--sky);}
@@ -236,6 +246,9 @@ button{font-family:var(--font-body);}
 .comp-text .name{font-weight:700; font-size:13.5px;}
 .comp-text .desc{font-size:12.5px; color:var(--ink-soft);}
 .comp-score{font-family:var(--font-mono); font-size:13px; font-weight:600; white-space:nowrap;}
+.comp-score-input{font-family:var(--font-mono); font-size:13px; font-weight:600; width:58px; text-align:right; border:1px solid var(--line); border-radius:6px; padding:5px 7px; background:var(--card); flex-shrink:0;}
+.comp-score-input::placeholder{color:var(--ink-faint); font-weight:400;}
+.comp-score-input:focus-visible{outline:2px solid var(--primary);}
 
 .chip-row{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px;}
 .gomifes-chip{background:var(--pink-soft); color:var(--pink-text); border:none; border-radius:20px; padding:7px 13px; font-size:13px; cursor:pointer; font-weight:600;}
@@ -325,7 +338,7 @@ td.hm-label{font-size:13px; font-weight:700; white-space:nowrap; padding-right:1
       <div class="brand-mark">E</div>
       <div class="brand-text">ENEM 2026</div>
     </div>
-    <div class="brand-sub">Hub pessoal de estudos · Magabi</div>
+    <div class="brand-sub">Hub de estudos · ENEM</div>
 
     <ul class="nav" id="nav-list">
       <li class="nav-item nav-c-primary active" data-target="view-painel">
@@ -370,38 +383,38 @@ td.hm-label{font-size:13px; font-weight:700; white-space:nowrap; padding-right:1
     <!-- ================= PAINEL ================= -->
     <section class="view active" id="view-painel">
       <div class="eyebrow eyebrow-primary">Painel</div>
-      <h1>Bem-vinda de volta ao seu mapa do ENEM 2026</h1>
-      <p class="lede">Este painel parte do seu resultado real na última prova. As decisões de prioridade abaixo não são genéricas — vêm direto do seu boletim e da vista pedagógica da sua redação.</p>
+      <h1>Seu painel de estudos para o ENEM 2026</h1>
+      <p class="lede">Preencha suas notas da última prova ou simulado para ver, de forma objetiva, onde estudar primeiro. Os números ficam salvos só neste navegador/celular — ninguém mais vê isso.</p>
 
       <div class="card section-spacer">
         <h2>Diagnóstico por área</h2>
-        <div class="bar-row">
-          <div class="bar-top"><span class="bar-label">Linguagens, Códigos e suas Tecnologias</span><span class="bar-value">628,5</span></div>
-          <div class="bar-track"><div class="bar-fill fill-sky" style="width:62.8%"></div></div>
+        <div class="bar-row" data-area="ling">
+          <div class="bar-top"><span class="bar-label">Linguagens, Códigos e suas Tecnologias</span><input class="bar-input" type="number" min="0" max="1000" step="0.1" placeholder="nota" id="score-ling" oninput="updatePainel()"></div>
+          <div class="bar-track"><div class="bar-fill fill-sky" id="fill-ling" style="width:0%"></div></div>
         </div>
-        <div class="bar-row">
-          <div class="bar-top"><span class="bar-label">Ciências Humanas e suas Tecnologias</span><span class="bar-value">585,5</span></div>
-          <div class="bar-track"><div class="bar-fill fill-gold" style="width:58.5%"></div></div>
+        <div class="bar-row" data-area="hum">
+          <div class="bar-top"><span class="bar-label">Ciências Humanas e suas Tecnologias</span><input class="bar-input" type="number" min="0" max="1000" step="0.1" placeholder="nota" id="score-hum" oninput="updatePainel()"></div>
+          <div class="bar-track"><div class="bar-fill fill-gold" id="fill-hum" style="width:0%"></div></div>
         </div>
-        <div class="bar-row">
-          <div class="bar-top"><span class="bar-label">Ciências da Natureza e suas Tecnologias</span><span class="bar-value">539,3</span></div>
-          <div class="bar-track"><div class="bar-fill fill-green" style="width:53.9%"></div></div>
+        <div class="bar-row" data-area="nat">
+          <div class="bar-top"><span class="bar-label">Ciências da Natureza e suas Tecnologias</span><input class="bar-input" type="number" min="0" max="1000" step="0.1" placeholder="nota" id="score-nat" oninput="updatePainel()"></div>
+          <div class="bar-track"><div class="bar-fill fill-green" id="fill-nat" style="width:0%"></div></div>
         </div>
-        <div class="bar-row">
-          <div class="bar-top"><span class="bar-label">Matemática e suas Tecnologias <span class="flag flag-alert">foco principal</span></span><span class="bar-value">395,9</span></div>
-          <div class="bar-track"><div class="bar-fill fill-mat" style="width:39.6%"></div></div>
-          <div class="bar-note">Maior queda do boletim — e a última seção do segundo dia de prova. Padrão clássico de tempo/energia esgotando antes da Matemática.</div>
+        <div class="bar-row" data-area="mat">
+          <div class="bar-top"><span class="bar-label">Matemática e suas Tecnologias</span><input class="bar-input" type="number" min="0" max="1000" step="0.1" placeholder="nota" id="score-mat" oninput="updatePainel()"></div>
+          <div class="bar-track"><div class="bar-fill fill-mat" id="fill-mat" style="width:0%"></div></div>
         </div>
-        <div class="bar-row">
-          <div class="bar-top"><span class="bar-label">Redação</span><span class="bar-value">560</span></div>
-          <div class="bar-track"><div class="bar-fill fill-pink" style="width:56%"></div></div>
-          <div class="bar-note">Competência 5 (proposta de intervenção) é o ponto de maior retorno rápido — veja o módulo de Redação.</div>
+        <div class="bar-row" data-area="red">
+          <div class="bar-top"><span class="bar-label">Redação</span><input class="bar-input" type="number" min="0" max="1000" step="0.1" placeholder="nota" id="score-red" oninput="updatePainel()"></div>
+          <div class="bar-track"><div class="bar-fill fill-pink" id="fill-red" style="width:0%"></div></div>
+          <div class="bar-note">Dica geral: a Competência 5 (proposta de intervenção) costuma ser o ponto de ganho mais rápido na redação — veja o módulo de Redação.</div>
         </div>
+        <div class="bar-note" id="painel-priority" style="margin-top:10px"></div>
       </div>
 
       <div class="grid-3 section-spacer">
         <div class="quick-card qc-mat" onclick="showView('view-matematica')">
-          <div class="tag tag-mat">Foco principal</div>
+          <div class="tag tag-mat">Conteúdo completo</div>
           <h3>Matemática</h3>
           <p>Conteúdo completo, do que mais cai ao que cai menos, com quiz e flashcards.</p>
         </div>
@@ -427,7 +440,7 @@ td.hm-label{font-size:13px; font-weight:700; white-space:nowrap; padding-right:1
     <section class="view" id="view-estrategias">
       <div class="eyebrow eyebrow-teal">Central de estratégias</div>
       <h1>Tempo, método e ritmo</h1>
-      <p class="lede">Você já identificou o problema certo: gestão de tempo. Aqui estão as ferramentas para atacar isso de verdade, mais as técnicas de estudo que organizam todo o resto do hub.</p>
+      <p class="lede">Gestão de tempo é onde a maioria perde pontos na prova — aqui estão as ferramentas para atacar isso de verdade, mais as técnicas de estudo que organizam todo o resto do hub.</p>
 
       <div class="card section-spacer" id="pomo-card" data-mode="work">
         <h2>Timer Pomodoro</h2>
@@ -459,7 +472,7 @@ td.hm-label{font-size:13px; font-weight:700; white-space:nowrap; padding-right:1
           <li><strong>Checkpoint na virada para Matemática:</strong> se sobrarem menos de 2h40 para as 45 questões de Matemática, é sinal de que a primeira passada em Natureza ficou lenta demais — ajuste o ritmo no próximo simulado, não na prova real.</li>
           <li><strong>Matemática em duas ondas:</strong> primeira onda resolvendo o que reconhece de cara (proporção, porcentagem, leitura de gráfico); segunda onda voltando para geometria e funções, que pedem mais passos.</li>
           <li><strong>Últimos 20 minutos:</strong> reservados só para preencher o cartão-resposta e revisar — nunca para resolver questão nova.</li>
-          <li><strong>Treine a transição, não só o conteúdo:</strong> nos simulados, sempre faça Natureza e Matemática juntas, na mesma ordem e no mesmo tempo da prova real. É a fadiga dessa transição que caiu na sua nota, não a Matemática isolada.</li>
+          <li><strong>Treine a transição, não só o conteúdo:</strong> nos simulados, sempre faça Natureza e Matemática juntas, na mesma ordem e no mesmo tempo da prova real. É a fadiga dessa transição que costuma custar pontos, não a dificuldade da Matemática isolada.</li>
         </ul>
       </div>
 
@@ -699,36 +712,37 @@ td.hm-label{font-size:13px; font-weight:700; white-space:nowrap; padding-right:1
     <!-- ================= REDAÇÃO ================= -->
     <section class="view" id="view-redacao">
       <div class="eyebrow eyebrow-pink">Redação</div>
-      <h1>Da nota 560 para um texto mais redondo</h1>
-      <p class="lede">As quatro primeiras competências precisam de prática contínua de escrita. A quinta é diferente: é uma fórmula fixa, e dá para destravar rápido.</p>
+      <h1>Redação: as cinco competências do ENEM</h1>
+      <p class="lede">As quatro primeiras competências pedem prática contínua de escrita. A quinta é diferente: segue uma fórmula fixa e dá para destravar rápido. Se você já tem a nota de uma redação corrigida, registre abaixo para ver onde focar — fica salvo só neste navegador.</p>
 
       <div class="card section-spacer">
         <h2>Seu boletim por competência</h2>
-        <div class="comp-row">
-          <div class="comp-id">C1</div>
-          <div class="comp-text"><div class="name">Domínio da norma culta</div><div class="desc">Poucos desvios de gramática, pontuação e registro.</div></div>
-          <div class="comp-score">160/200</div>
+        <div class="comp-row" data-comp="c1">
+          <div class="comp-id" id="compid-c1">C1</div>
+          <div class="comp-text"><div class="name">Domínio da norma culta</div><div class="desc">Avalia gramática, ortografia, pontuação e o registro formal da língua escrita.</div></div>
+          <input class="comp-score-input" type="number" min="0" max="200" step="1" placeholder="/200" id="comp-c1" oninput="updateBoletim()">
         </div>
-        <div class="comp-row">
-          <div class="comp-id">C2</div>
-          <div class="comp-text"><div class="name">Compreensão e desenvolvimento do tema</div><div class="desc">Argumentação previsível, pouco avanço além do senso comum.</div></div>
-          <div class="comp-score">120/200</div>
+        <div class="comp-row" data-comp="c2">
+          <div class="comp-id" id="compid-c2">C2</div>
+          <div class="comp-text"><div class="name">Compreensão e desenvolvimento do tema</div><div class="desc">Avalia se o texto atende ao tema com repertório e argumentação que vão além do senso comum.</div></div>
+          <input class="comp-score-input" type="number" min="0" max="200" step="1" placeholder="/200" id="comp-c2" oninput="updateBoletim()">
         </div>
-        <div class="comp-row">
-          <div class="comp-id">C3</div>
-          <div class="comp-text"><div class="name">Organização dos argumentos</div><div class="desc">Argumentos colados aos textos motivadores, pouco articulados entre si.</div></div>
-          <div class="comp-score">120/200</div>
+        <div class="comp-row" data-comp="c3">
+          <div class="comp-id" id="compid-c3">C3</div>
+          <div class="comp-text"><div class="name">Organização dos argumentos</div><div class="desc">Avalia o projeto de texto: como os argumentos se relacionam entre si ao longo da redação.</div></div>
+          <input class="comp-score-input" type="number" min="0" max="200" step="1" placeholder="/200" id="comp-c3" oninput="updateBoletim()">
         </div>
-        <div class="comp-row">
-          <div class="comp-id">C4</div>
-          <div class="comp-text"><div class="name">Coesão e mecanismos linguísticos</div><div class="desc">Conectivos repetitivos, articulação mediana entre as partes.</div></div>
-          <div class="comp-score">120/200</div>
+        <div class="comp-row" data-comp="c4">
+          <div class="comp-id" id="compid-c4">C4</div>
+          <div class="comp-text"><div class="name">Coesão e mecanismos linguísticos</div><div class="desc">Avalia conectivos e outros recursos que articulam as partes do texto entre si.</div></div>
+          <input class="comp-score-input" type="number" min="0" max="200" step="1" placeholder="/200" id="comp-c4" oninput="updateBoletim()">
         </div>
-        <div class="comp-row">
-          <div class="comp-id flagged">C5</div>
-          <div class="comp-text"><div class="name">Proposta de intervenção</div><div class="desc">Vaga e tangencial ao recorte específico do tema — o foco deste módulo.</div></div>
-          <div class="comp-score" style="color:var(--mat-text)">40/200</div>
+        <div class="comp-row" data-comp="c5">
+          <div class="comp-id" id="compid-c5">C5</div>
+          <div class="comp-text"><div class="name">Proposta de intervenção</div><div class="desc">Avalia a solução proposta para o problema do tema — precisa ter agente, ação, meio/modo e detalhamento. Costuma ser a competência mais rápida de destravar, por seguir uma fórmula fixa — veja o construtor abaixo.</div></div>
+          <input class="comp-score-input" type="number" min="0" max="200" step="1" placeholder="/200" id="comp-c5" oninput="updateBoletim()">
         </div>
+        <div class="bar-note" id="boletim-priority" style="margin-top:10px"></div>
       </div>
 
       <div class="card section-spacer">
@@ -817,6 +831,19 @@ td.hm-label{font-size:13px; font-weight:700; white-space:nowrap; padding-right:1
 </div>
 
 <script>
+/* ---------------- Progresso local (localStorage) ---------------- */
+var STORAGE_KEY = "enem2026_progress";
+function loadProgress(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch(e){ return {}; }
+}
+function saveProgress(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch(e){}
+}
+var progress = loadProgress();
+
 /* ---------------- Navigation ---------------- */
 function showView(id){
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
@@ -840,8 +867,85 @@ function updateCountdown(){
 }
 updateCountdown();
 
+/* ---------------- Painel diagnóstico ---------------- */
+var PAINEL_AREAS = ["ling","hum","nat","mat","red"];
+var PAINEL_LABELS = {ling:"Linguagens", hum:"Ciências Humanas", nat:"Ciências da Natureza", mat:"Matemática", red:"Redação"};
+function updatePainel(){
+  var scores = {};
+  PAINEL_AREAS.forEach(function(a){
+    var raw = document.getElementById("score-"+a).value;
+    var v = parseFloat(raw);
+    scores[a] = (raw === "" || isNaN(v)) ? null : v;
+    var pct = scores[a] === null ? 0 : Math.max(0, Math.min(100, scores[a]/10));
+    document.getElementById("fill-"+a).style.width = pct + "%";
+  });
+  var filled = PAINEL_AREAS.filter(function(a){ return scores[a] !== null; });
+  var noteEl = document.getElementById("painel-priority");
+  if(filled.length === 0){
+    noteEl.textContent = "";
+  } else {
+    var lowest = filled.reduce(function(min,a){ return scores[a] < scores[min] ? a : min; }, filled[0]);
+    noteEl.textContent = "Maior oportunidade de ganho agora: " + PAINEL_LABELS[lowest] + ".";
+  }
+  progress.painel = scores;
+  saveProgress();
+}
+function restorePainel(){
+  if(progress.painel){
+    PAINEL_AREAS.forEach(function(a){
+      var v = progress.painel[a];
+      if(v !== null && v !== undefined){ document.getElementById("score-"+a).value = v; }
+    });
+  }
+  updatePainel();
+}
+restorePainel();
+
+/* ---------------- Boletim de redação ---------------- */
+var COMP_IDS = ["c1","c2","c3","c4","c5"];
+function updateBoletim(){
+  var scores = {};
+  COMP_IDS.forEach(function(c){
+    var raw = document.getElementById("comp-"+c).value;
+    var v = parseFloat(raw);
+    scores[c] = (raw === "" || isNaN(v)) ? null : v;
+    document.getElementById("compid-"+c).classList.remove("flagged");
+  });
+  var filled = COMP_IDS.filter(function(c){ return scores[c] !== null; });
+  var noteEl = document.getElementById("boletim-priority");
+  if(filled.length === 0){
+    noteEl.textContent = "";
+  } else {
+    var lowest = filled.reduce(function(min,c){ return scores[c] < scores[min] ? c : min; }, filled[0]);
+    document.getElementById("compid-"+lowest).classList.add("flagged");
+    noteEl.textContent = "Maior oportunidade de ganho agora: " + lowest.toUpperCase() + ".";
+  }
+  progress.boletim = scores;
+  saveProgress();
+}
+function restoreBoletim(){
+  if(progress.boletim){
+    COMP_IDS.forEach(function(c){
+      var v = progress.boletim[c];
+      if(v !== null && v !== undefined){ document.getElementById("comp-"+c).value = v; }
+    });
+  }
+  updateBoletim();
+}
+restoreBoletim();
+
 /* ---------------- Pomodoro ---------------- */
 var pomoState = { mode:"work", secondsLeft:25*60, running:false, cycles:0, workMin:25, breakMin:5 };
+if(progress.pomo){
+  pomoState.cycles = progress.pomo.cycles || 0;
+  pomoState.workMin = progress.pomo.workMin || 25;
+  pomoState.breakMin = progress.pomo.breakMin || 5;
+  pomoState.secondsLeft = pomoState.workMin*60;
+}
+function savePomoProgress(){
+  progress.pomo = { cycles: pomoState.cycles, workMin: pomoState.workMin, breakMin: pomoState.breakMin };
+  saveProgress();
+}
 var pomoInterval = null;
 
 function pomoTick(){
@@ -850,6 +954,7 @@ function pomoTick(){
       pomoState.cycles++;
       pomoState.mode = "break";
       pomoState.secondsLeft = pomoState.breakMin*60;
+      savePomoProgress();
     } else {
       pomoState.mode = "work";
       pomoState.secondsLeft = pomoState.workMin*60;
@@ -880,6 +985,7 @@ function resetPomo(){
   renderPomoMode();
   renderPomoTime();
   document.getElementById("pomo-cycles").textContent = 0;
+  savePomoProgress();
 }
 function applyPomoSettings(){
   var w = parseInt(document.getElementById("pomo-work").value) || 25;
@@ -918,9 +1024,10 @@ function playBeep(){
     setTimeout(function(){ osc.stop(); ctx.close(); }, 400);
   }catch(e){}
 }
+document.getElementById("pomo-work").value = pomoState.workMin;
+document.getElementById("pomo-break").value = pomoState.breakMin;
+renderPomoMode();
 renderPomoTime();
-
-/* ---------------- Quiz renderer ---------------- */
 function renderQuiz(containerId, data){
   var el = document.getElementById(containerId);
   var score = 0, answered = 0;
@@ -1071,6 +1178,15 @@ var REAL_TOPIC_LABELS = {proporcao:"Proporção", estatistica:"Estatística", ge
 var REAL_DIFFS = ["facil","medio","dificil"];
 var realState = {};
 REAL_TOPICS.forEach(function(t){ realState[t] = {facil:null, medio:null, dificil:null}; });
+if(progress.realState){
+  REAL_TOPICS.forEach(function(t){
+    if(progress.realState[t]){
+      REAL_DIFFS.forEach(function(d){
+        if(progress.realState[t][d] !== undefined){ realState[t][d] = progress.realState[t][d]; }
+      });
+    }
+  });
+}
 
 var REAL_QUESTIONS = {
   proporcao: [
@@ -1138,6 +1254,8 @@ function renderRealBank(){
           exp.textContent = item.explain;
           card.appendChild(exp);
           realState[topic][item.dif] = isCorrect;
+          progress.realState = realState;
+          saveProgress();
           renderHeatmap();
         });
         optWrap.appendChild(btn);
@@ -1228,6 +1346,12 @@ function buildC5(){
   if(fim) text += ", a fim de " + fim;
   if(det) text += ". " + det;
   outEl.textContent = text || "Preencha os campos para montar sua proposta.";
+}
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
 }
 </script>
 </body>
